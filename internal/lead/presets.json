@@ -111,7 +111,7 @@
     },
     {
       "name": "paragliding",
-      "label": "Paragliding",
+      "label": "Paragliding companies",
       "group": "Stay & travel",
       "selectors": [
         { "key": "sport", "values": ["free_flying", "paragliding"] },
@@ -121,7 +121,7 @@
     },
     {
       "name": "rafting",
-      "label": "Rafting & kayaking",
+      "label": "Rafting & kayaking companies",
       "group": "Stay & travel",
       "selectors": [
         { "key": "sport", "values": ["rafting", "canoe", "kayak"] },
@@ -130,7 +130,7 @@
     },
     {
       "name": "rental",
-      "label": "All rentals",
+      "label": "Rentals of every kind",
       "group": "Rentals",
       "selectors": [
         { "key": "shop", "values": ["rental"] },
@@ -140,7 +140,7 @@
     },
     {
       "name": "car_rental",
-      "label": "Car rental",
+      "label": "Car rentals",
       "group": "Rentals",
       "selectors": [
         { "key": "amenity", "values": ["car_rental"] },
@@ -149,7 +149,7 @@
     },
     {
       "name": "bike_rental",
-      "label": "Bike & scooter rental",
+      "label": "Bike & scooter rentals",
       "group": "Rentals",
       "selectors": [
         { "key": "amenity", "values": ["motorcycle_rental", "bicycle_rental", "scooter_rental"] },
@@ -158,7 +158,7 @@
     },
     {
       "name": "boat_rental",
-      "label": "Boat rental",
+      "label": "Boat rentals",
       "group": "Rentals",
       "selectors": [
         { "key": "amenity", "values": ["boat_rental"] },
@@ -211,7 +211,7 @@
     },
     {
       "name": "physiotherapy",
-      "label": "Physiotherapy",
+      "label": "Physiotherapy clinics",
       "group": "Health & beauty",
       "selectors": [
         { "key": "healthcare", "values": ["physiotherapist"] },
@@ -220,7 +220,7 @@
     },
     {
       "name": "ayurveda",
-      "label": "Ayurveda & herbal",
+      "label": "Ayurveda & herbal clinics",
       "group": "Health & beauty",
       "selectors": [
         { "key": "healthcare", "values": ["alternative"] },
@@ -254,7 +254,7 @@
     },
     {
       "name": "yoga",
-      "label": "Yoga & meditation",
+      "label": "Yoga & meditation centres",
       "group": "Health & beauty",
       "selectors": [
         { "key": "sport", "values": ["yoga"] },
@@ -321,7 +321,7 @@
     },
     {
       "name": "test_prep",
-      "label": "IELTS & test prep",
+      "label": "IELTS & test prep centres",
       "group": "Education",
       "selectors": [
         { "key": "amenity", "values": ["prep_school"] },
@@ -339,7 +339,7 @@
     },
     {
       "name": "tuition",
-      "label": "Tuition & coaching",
+      "label": "Tuition & coaching centres",
       "group": "Education",
       "selectors": [
         { "key": "name", "pattern": "tuition|coaching|tutor" }
@@ -407,7 +407,7 @@
     },
     {
       "name": "phone_repair",
-      "label": "Phone & computer repair",
+      "label": "Phone & computer repair shops",
       "group": "Shops",
       "selectors": [
         { "key": "shop", "values": ["mobile_phone_repair", "computer_repair", "electronics_repair"] },
@@ -433,7 +433,7 @@
     },
     {
       "name": "bookshop",
-      "label": "Books & stationery",
+      "label": "Book & stationery shops",
       "group": "Shops",
       "selectors": [
         { "key": "shop", "values": ["books", "stationery"] }
@@ -450,7 +450,7 @@
     },
     {
       "name": "outdoor_gear",
-      "label": "Trekking & sports gear",
+      "label": "Trekking & sports gear shops",
       "group": "Shops",
       "selectors": [
         { "key": "shop", "values": ["outdoor", "sports"] }
@@ -542,7 +542,7 @@
     },
     {
       "name": "insurance",
-      "label": "Insurance",
+      "label": "Insurance companies",
       "group": "Services & offices",
       "selectors": [
         { "key": "office", "values": ["insurance"] }
@@ -559,7 +559,7 @@
     },
     {
       "name": "construction",
-      "label": "Builders & construction",
+      "label": "Construction companies",
       "group": "Services & offices",
       "selectors": [
         { "key": "office", "values": ["construction_company"] },
@@ -569,7 +569,7 @@
     },
     {
       "name": "printing",
-      "label": "Printing & photocopy",
+      "label": "Printing & photocopy shops",
       "group": "Services & offices",
       "selectors": [
         { "key": "shop", "values": ["copyshop"] },
@@ -597,7 +597,7 @@
     },
     {
       "name": "laundry",
-      "label": "Laundry & dry cleaning",
+      "label": "Laundries & dry cleaners",
       "group": "Services & offices",
       "selectors": [
         { "key": "shop", "values": ["laundry", "dry_cleaning"] },
@@ -606,7 +606,7 @@
     },
     {
       "name": "courier",
-      "label": "Courier & cargo",
+      "label": "Courier & cargo companies",
       "group": "Services & offices",
       "selectors": [
         { "key": "office", "values": ["courier", "logistics", "moving_company"] },
@@ -615,7 +615,7 @@
     },
     {
       "name": "remittance",
-      "label": "Remittance & money exchange",
+      "label": "Remittance & money changers",
       "group": "Services & offices",
       "selectors": [
         { "key": "amenity", "values": ["money_transfer", "bureau_de_change", "remittance"] },
@@ -640,7 +640,7 @@
     },
     {
       "name": "car_repair",
-      "label": "Car & bike repair",
+      "label": "Car & bike workshops",
       "group": "Vehicles",
       "selectors": [
         { "key": "shop", "values": ["car_repair", "motorcycle_repair", "tyres"] },
@@ -681,6 +681,7 @@
     }
   ],
   "aliases": {
+    "trek": "travel_agency",
     "abroad": "consultancy",
     "advertising": "marketing",
     "architect": "architect",
