@@ -28,7 +28,7 @@ Examples:
   mapleads cafe "Pokhara, Nepal"
   mapleads cafe "Pokhara, Nepal" -no-website -has-phone -o leads.csv
   mapleads dentist -near 27.7149,85.3123 -radius 1500
-  mapleads -tag shop=bicycle "Lalitpur, Nepal"
+  mapleads -tag shop=bicycle "Lalitpur, Nepal" -o bikes.geojson
 
 Flags:
 `
@@ -58,7 +58,8 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	}
 	var tags tagList
 	fs.Var(&tags, "tag", "OSM tag to search instead of a category, e.g. shop=bicycle or craft (repeatable)")
-	out := fs.String("o", "", "write to this file instead of stdout")
+	out := fs.String("o", "", "write to this file instead of stdout (format follows the extension)")
+	format := fs.String("format", "", "csv, json or geojson (default csv)")
 	list := fs.Bool("list", false, "list the built-in categories")
 	unnamed := fs.Bool("unnamed", false, "keep places that have no name")
 	timeout := fs.Int("timeout", 90, "Overpass query timeout in seconds")
@@ -71,6 +72,10 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	fs.BoolVar(&f.HasEmail, "has-email", false, "only places with an email address")
 	fs.BoolVar(&f.HasContact, "has-contact", false, "only places with a phone, email or social page")
 	rest, err := parseInterleaved(fs, args)
+	if err != nil {
+		return err
+	}
+	write, err := export.Writer(*format, *out)
 	if err != nil {
 		return err
 	}
@@ -149,7 +154,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		defer f.Close()
 		w = f
 	}
-	if err := export.CSV(w, leads); err != nil {
+	if err := write(w, leads); err != nil {
 		return err
 	}
 	fmt.Fprintln(stderr, summary(all, leads))

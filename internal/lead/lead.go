@@ -66,7 +66,8 @@ func first(t map[string]string, keys ...string) string {
 }
 
 // joinAll collects every value of the keys, splitting OSM's ";" lists (and
-// the "," some mappers use instead) and dropping repeats, so a shop tagged phone=… and mobile=… keeps both numbers.
+// the "," some mappers use instead) and dropping repeats, so a shop tagged
+// phone=… and mobile=… keeps both numbers.
 func joinAll(t map[string]string, keys ...string) string {
 	var out []string
 	seen := map[string]bool{}
