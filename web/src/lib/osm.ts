@@ -74,6 +74,7 @@ const quote = (s: string) => `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"
 const regexEscape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export function tagFilter(s: Selector): string {
+  if (s.pattern) return `[${quote(s.key)}~${quote(s.pattern)},i]`;
   if (s.values.length === 0) return `[${quote(s.key)}]`;
   if (s.values.length === 1) return `[${quote(s.key)}=${quote(s.values[0])}]`;
   return `[${quote(s.key)}~${quote(`^(${s.values.map(regexEscape).join("|")})$`)}]`;
@@ -192,4 +193,93 @@ export function overpass(ql: string, signal?: AbortSignal): Promise<Element[]> {
 export function bboxKm2(b: BBox): number {
   const midLat = ((b.north + b.south) / 2) * (Math.PI / 180);
   return Math.abs(b.north - b.south) * 111 * Math.abs(b.east - b.west) * 111 * Math.cos(midLat);
+}
+
+// Place suggestions while typing come from Photon, which is built for
+// search-as-you-type; Nominatim's usage policy forbids autocomplete.
+const PHOTON = "https://photon.komoot.io/api/";
+
+export type Suggestion = { place: Place; title: string; detail: string };
+
+type PhotonFeature = {
+  geometry: { coordinates: [number, number] };
+  properties: {
+    osm_type: "N" | "W" | "R";
+    osm_id: number;
+    osm_value?: string;
+    name?: string;
+    city?: string;
+    district?: string;
+    county?: string;
+    state?: string;
+    country?: string;
+    extent?: [number, number, number, number]; // minLon, maxLat, maxLon, minLat
+  };
+};
+
+// Cities first, hamlets last: Photon alone ranks a hamlet called "Pokh" above
+// Pokhara for "pokh".
+const rank: Record<string, number> = {
+  city: 0, town: 1, municipality: 1, state: 2, province: 2, county: 2, district: 2, region: 2,
+  suburb: 3, quarter: 3, borough: 3, village: 4, neighbourhood: 4,
+};
+
+// Photon falls back to local names when there's no English one; a line of
+// Cyrillic under a suggestion helps nobody reading in English.
+const latin = (s: string) => /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}]+$/u.test(s);
+
+export function photonToSuggestion(f: PhotonFeature): Suggestion | undefined {
+  const p = f.properties;
+  if (!p.name) return undefined;
+  const [lon, lat] = f.geometry.coordinates;
+  const e = p.extent;
+  const d = 0.01;
+  const bbox = e ? { west: e[0], north: e[1], east: e[2], south: e[3] } : { west: lon - d, east: lon + d, south: lat - d, north: lat + d };
+  const parts = [p.city, p.district, p.county, p.state, p.country].filter(
+    (x, i, a): x is string => !!x && x !== p.name && a.indexOf(x) === i && latin(x),
+  );
+  const detail = parts.join(", ");
+  return {
+    title: p.name,
+    detail,
+    place: {
+      name: [p.name, ...parts].join(", "),
+      osmType: { N: "node", W: "way", R: "relation" }[p.osm_type],
+      osmId: p.osm_id,
+      kind: p.osm_value ?? "",
+      lat,
+      lon,
+      bbox,
+    },
+  };
+}
+
+// Nepal's wards ("Kathmandu-08") would otherwise fill the list for "kathm".
+const ward = /[- ]\d{1,2}$/;
+const order = (s: Suggestion) => (ward.test(s.title) ? 9 : (rank[s.place.kind] ?? 5));
+
+export async function suggestPlaces(text: string, near?: { lat: number; lon: number }, signal?: AbortSignal): Promise<Suggestion[]> {
+  const q = text.trim();
+  if (q.length < 2) return [];
+  const sp = new URLSearchParams({ q, limit: "8", lang: "en" });
+  for (const l of ["city", "district", "locality", "county", "state"]) sp.append("layer", l);
+  if (near) {
+    sp.set("lat", near.lat.toFixed(3));
+    sp.set("lon", near.lon.toFixed(3));
+  }
+  const res = await fetch(`${PHOTON}?${sp}`, { signal });
+  if (!res.ok) return [];
+  const body: { features: PhotonFeature[] } = await res.json();
+  const out = body.features.map(photonToSuggestion).filter((s): s is Suggestion => !!s);
+  // Stable sort keeps Photon's relevance order within each rank.
+  out.sort((a, b) => order(a) - order(b));
+  const seen = new Set<string>();
+  return out
+    .filter((s) => {
+      const k = `${s.title}|${s.detail}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 6);
 }

@@ -58,13 +58,16 @@ export function fromElement(e: Element, sels: Selector[]): Lead {
   const t = e.tags ?? {};
   const lat = e.center?.lat ?? e.lat ?? 0;
   const lon = e.center?.lon ?? e.lon ?? 0;
+  // A pattern selector (name~paraglid) says nothing about the kind of
+  // place, so fall back to its main tag.
   let category = "";
   for (const s of sels) {
-    if (t[s.key] !== undefined) {
+    if (t[s.key] !== undefined && !s.pattern) {
       category = t[s.key];
       break;
     }
   }
+  if (!category) category = first(t, "shop", "office", "amenity", "tourism", "craft", "healthcare", "leisure", "sport");
   return {
     id: `${e.type}/${e.id}`,
     name: first(t, "name", "name:en", "brand"),

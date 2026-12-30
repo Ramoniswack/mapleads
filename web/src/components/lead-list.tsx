@@ -93,7 +93,7 @@ function LeadRow({
             l.phone ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
           )}
         >
-          <CategoryIcon name={categoryName} className="size-4.5" />
+          <CategoryIcon name={categoryName} kind={l.category} className="size-4.5" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline gap-2">

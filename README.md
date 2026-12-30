@@ -10,7 +10,7 @@ It's a free, legal alternative to scraping Google Maps. The data comes from [Ope
 
 ## Web app
 
-1. **Search** a category in a city, e.g. *Cafés* in *Pokhara*, or pan the map and tap **Search this area**.
+1. **Search** one of 79 categories in a city, e.g. *Consultancies* in *Kathmandu* or *Bike & scooter rentals* in *Pokhara*. Places are suggested as you type. Or type any word to find places named after it (*Himalayan Java*), or pan the map and tap **Search this area**.
 2. **Filter** with one tap: *No website*, *Has phone*, *Has email*, *Any contact*. Each chip shows how many places it leaves. Places with the most contact details come first.
 3. **Act on it.** Tap a place to call it, open its website or get directions. **Export** the list as CSV for Excel or Google Sheets, or as GeoJSON for Google My Maps.
 4. **Share** the link. It reruns the same search with the same filters, e.g. [hotels in Pokhara with a phone but no website](https://ramoniswack.github.io/mapleads/?q=hotel&in=Pokhara%2C+Nepal&f=noWebsite,hasPhone).
@@ -56,7 +56,8 @@ mapleads travel_agency "Kathmandu, Nepal" -has-email      # trekking agencies wi
 mapleads dentist "Berlin, Germany" -no-website -o ber.csv # dentists without a website
 mapleads gym -near 27.7149,85.3123 -radius 1500           # gyms within 1.5 km of Thamel
 mapleads -tag shop=bicycle "Lalitpur, Nepal"              # any OSM tag
-mapleads -list                                            # the 32 built-in categories
+mapleads -tag "name~momo" "Kathmandu, Nepal"              # places with "momo" in the name
+mapleads -list                                            # the 79 built-in categories
 ```
 
 Flags can go before or after the category and place.
@@ -69,7 +70,7 @@ Flags can go before or after the category and place.
 | `-has-phone`, `-has-email` | Places with a phone number / an email address. |
 | `-has-contact` | Places with a phone, an email or a Facebook/Instagram page. |
 | `-near lat,lon` `-radius m` | Search a circle instead of a named place (radius up to 50 km). |
-| `-tag key=value` | Search any [OSM tag](https://wiki.openstreetmap.org/wiki/Map_features). `-tag shop=hairdresser\|barber` matches either value, `-tag craft` matches any value. Repeat the flag to combine tags. |
+| `-tag key=value` | Search any [OSM tag](https://wiki.openstreetmap.org/wiki/Map_features). `-tag shop=hairdresser\|barber` matches either value, `-tag craft` matches any value. `-tag name~paraglid` matches a pattern, ignoring case. Repeat the flag to combine tags. |
 | `-unnamed` | Keep places that have no name (skipped by default). |
 | `-no-cache` | Ask the servers again instead of reusing answers from the last 24 hours. |
 | `-overpass url` | Use an Overpass mirror, e.g. `https://overpass.kumi.systems/api/interpreter`. |
@@ -96,7 +97,7 @@ Each row has: `name, category, phone, email, website, facebook, instagram, addre
 ## How it works
 
 1. [Nominatim](https://nominatim.org) turns the place name into an OSM area. A town or suburb that is mapped only as a point gets a circle sized to the kind of place (about 7 km for a city, 1.5 km for a suburb).
-2. An [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API) query lists every node, way and relation with the category's tags inside that area, with a center point for buildings.
+2. An [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API) query lists every node, way and relation with the category's tags inside that area, with a center point for buildings. Where tagging is patchy, a category also matches names: most paragliding companies in Pokhara are tagged as travel agencies, so *paragliding* looks for "paraglid" in names too and finds 30 instead of 8.
 3. mapleads normalises the tags, drops unnamed places, merges duplicates, applies your filters and writes the file.
 
 mapleads stays inside the public servers' usage policies:

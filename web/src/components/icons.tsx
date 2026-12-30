@@ -1,22 +1,46 @@
 import {
-  Baby, Beer, BedDouble, Building2, Calculator, Coffee, Croissant, Dumbbell, Flower2, Gem, Glasses,
-  GraduationCap, Hammer, Hospital, Landmark, Laptop, PawPrint, Pill, Plane, Sandwich, Scale, School,
-  Scissors, Shirt, ShoppingCart, Smartphone, Smile, Sofa, Sparkles, Stethoscope, Tag, UtensilsCrossed,
-  Wrench, type LucideIcon,
+  Accessibility, Baby, Banknote, BedDouble, Beef, Beer, Bike, Bone, BookOpen, Building2, Calculator,
+  Camera, Car, CarFront, Code, Coffee, Croissant, CupSoda, DraftingCompass, Droplets, Dumbbell,
+  FlaskConical, Flower, Flower2, Fuel, Gem, Glasses, Globe, GraduationCap, Guitar, Hammer, HandHeart,
+  HardHat, Hospital, House, IceCreamCone, KeyRound, Landmark, Languages, Laptop, Leaf, Library,
+  Megaphone, MonitorSmartphone, Mountain, Music, Package, Palette, Palmtree, PartyPopper, PawPrint,
+  PencilLine, PersonStanding, Pill, Plane, Printer, Ruler, Sailboat, Sandwich, Scale, School, Scissors,
+  ShieldCheck, Ship, Shirt, ShoppingCart, Smartphone, Smile, Sofa, Sparkles, Stethoscope, Tag, Tent,
+  UtensilsCrossed, WashingMachine, Wind, Wine, Wrench, type LucideIcon,
 } from "lucide-react";
 
 const byCategory: Record<string, LucideIcon> = {
-  accountant: Calculator, bakery: Croissant, bank: Landmark, bar: Beer, beauty: Sparkles, cafe: Coffee,
-  car_repair: Wrench, clinic: Stethoscope, clothes: Shirt, college: GraduationCap, coworking: Laptop,
-  dentist: Smile, electronics: Smartphone, fast_food: Sandwich, furniture: Sofa, gym: Dumbbell,
-  hairdresser: Scissors, hardware: Hammer, hospital: Hospital, hotel: BedDouble, jewelry: Gem,
-  kindergarten: Baby, lawyer: Scale, optician: Glasses, pharmacy: Pill, real_estate: Building2,
-  restaurant: UtensilsCrossed, school: School, spa: Flower2, supermarket: ShoppingCart,
-  travel_agency: Plane, vet: PawPrint,
+  accountant: Calculator, architect: DraftingCompass, ayurveda: Leaf, bakery: Croissant,
+  bank: Landmark, bar: Beer, beauty: Sparkles, bike_rental: Bike, boat_rental: Ship, bookshop: Library,
+  butcher: Beef, cafe: Coffee, camping: Tent, car_dealer: CarFront, car_rental: Car,
+  car_repair: Wrench, car_wash: Droplets, clinic: Stethoscope, clothes: Shirt, college: GraduationCap,
+  construction: HardHat, consultancy: Globe, courier: Package, coworking: Laptop, dentist: Smile,
+  driving_school: CarFront, electronics: Smartphone, event_venue: PartyPopper, fast_food: Sandwich,
+  florist: Flower, fuel: Fuel, furniture: Sofa, gym: Dumbbell, hairdresser: Scissors,
+  handicraft: Palette, hardware: Hammer, homestay: House, hospital: Hospital, hotel: BedDouble,
+  insurance: ShieldCheck, it_company: Code, jewelry: Gem, kindergarten: Baby, lab: FlaskConical,
+  language_school: Languages, laundry: WashingMachine, lawyer: Scale, liquor: Wine,
+  marketing: Megaphone, motorcycle_shop: Bike, music_school: Guitar, ngo: HandHeart, nightclub: Music,
+  optician: Glasses, outdoor_gear: Mountain, paragliding: Wind, pet_shop: Bone, pharmacy: Pill,
+  phone_repair: MonitorSmartphone, photo_studio: Camera, physiotherapy: Accessibility,
+  printing: Printer, rafting: Sailboat, real_estate: Building2, remittance: Banknote, rental: KeyRound,
+  resort: Palmtree, restaurant: UtensilsCrossed, school: School, spa: Flower2,
+  supermarket: ShoppingCart, sweets: IceCreamCone, tailor: Ruler, tea_shop: CupSoda,
+  test_prep: PencilLine, travel_agency: Plane, tuition: BookOpen, vet: PawPrint, yoga: PersonStanding,
 };
 
-export function CategoryIcon({ name, className }: { name?: string; className?: string }) {
-  const Icon = (name && byCategory[name]) || Tag;
+// OSM values whose category name differs, for places found by name or tag.
+const byValue: Record<string, string> = {
+  guest_house: "hotel", hostel: "hotel", motel: "hotel", doctors: "clinic", food_court: "restaurant",
+  pub: "bar", barber: "hairdresser", convenience: "supermarket", fitness_centre: "gym", veterinary: "vet",
+  travel_agent: "travel_agency", estate_agent: "real_estate", educational_institution: "consultancy",
+  consulting: "consultancy", bureau_de_change: "remittance", money_transfer: "remittance",
+  motorcycle_rental: "bike_rental", bicycle_rental: "bike_rental", free_flying: "paragliding",
+  events_venue: "event_venue", mobile_phone: "electronics", car: "car_dealer", copyshop: "printing",
+};
+
+export function CategoryIcon({ name, kind, className }: { name?: string; kind?: string; className?: string }) {
+  const Icon = (name && byCategory[name]) || (kind && (byCategory[kind] || byCategory[byValue[kind]])) || Tag;
   return <Icon className={className} aria-hidden />;
 }
 

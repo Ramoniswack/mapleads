@@ -2,32 +2,102 @@
   {
     "name": "category in a city area",
     "selectors": [
-      { "key": "shop", "values": ["travel_agency"] },
-      { "key": "office", "values": ["travel_agent", "guide"] }
+      {
+        "key": "shop",
+        "values": [
+          "travel_agency"
+        ]
+      },
+      {
+        "key": "office",
+        "values": [
+          "travel_agent",
+          "guide"
+        ]
+      }
     ],
-    "scope": { "areaId": 3604583155 },
+    "scope": {
+      "areaId": 3604583155
+    },
     "timeout": 60,
     "want": "[out:json][timeout:60];\narea(3604583155)->.a;\n(\n  nwr[\"shop\"=\"travel_agency\"](area.a);\n  nwr[\"office\"~\"^(travel_agent|guide)$\"](area.a);\n);\nout center tags;\n"
   },
   {
     "name": "any value around a point",
-    "selectors": [{ "key": "craft", "values": [] }],
-    "scope": { "around": { "lat": 27.7149, "lon": 85.3123, "meters": 500 } },
+    "selectors": [
+      {
+        "key": "craft",
+        "values": []
+      }
+    ],
+    "scope": {
+      "around": {
+        "lat": 27.7149,
+        "lon": 85.3123,
+        "meters": 500
+      }
+    },
     "timeout": 30,
     "want": "[out:json][timeout:30];\n(\n  nwr[\"craft\"](around:500,27.714900,85.312300);\n);\nout center tags;\n"
   },
   {
     "name": "bounding box",
-    "selectors": [{ "key": "amenity", "values": ["cafe"] }],
-    "scope": { "bbox": { "south": 28.15, "west": 83.9, "north": 28.25, "east": 84.0 } },
+    "selectors": [
+      {
+        "key": "amenity",
+        "values": [
+          "cafe"
+        ]
+      }
+    ],
+    "scope": {
+      "bbox": {
+        "south": 28.15,
+        "west": 83.9,
+        "north": 28.25,
+        "east": 84.0
+      }
+    },
     "timeout": 60,
     "want": "[out:json][timeout:60];\n(\n  nwr[\"amenity\"=\"cafe\"](28.150000,83.900000,28.250000,84.000000);\n);\nout center tags;\n"
   },
   {
     "name": "escaping",
-    "selectors": [{ "key": "na\"me", "values": ["a.b", "c"] }],
-    "scope": { "areaId": 1 },
+    "selectors": [
+      {
+        "key": "na\"me",
+        "values": [
+          "a.b",
+          "c"
+        ]
+      }
+    ],
+    "scope": {
+      "areaId": 1
+    },
     "timeout": 60,
     "want": "[out:json][timeout:60];\narea(1)->.a;\n(\n  nwr[\"na\\\"me\"~\"^(a\\\\.b|c)$\"](area.a);\n);\nout center tags;\n"
+  },
+  {
+    "name": "tag values and a name pattern",
+    "selectors": [
+      {
+        "key": "sport",
+        "values": [
+          "free_flying",
+          "paragliding"
+        ]
+      },
+      {
+        "key": "name",
+        "values": [],
+        "pattern": "paraglid"
+      }
+    ],
+    "scope": {
+      "areaId": 3606104486
+    },
+    "timeout": 60,
+    "want": "[out:json][timeout:60];\narea(3606104486)->.a;\n(\n  nwr[\"sport\"~\"^(free_flying|paragliding)$\"](area.a);\n  nwr[\"name\"~\"paraglid\",i](area.a);\n);\nout center tags;\n"
   }
 ]

@@ -55,14 +55,18 @@ func TestParseSelector(t *testing.T) {
 		" shop = beauty|barber": "shop=beauty|barber",
 		"craft":                 "craft",
 		"shop=":                 "shop",
+		"name~paraglid":         "name~paraglid",
+		" name ~ home ?stay ":   "name~home ?stay",
 	} {
 		s, err := ParseSelector(in)
 		if err != nil || s.String() != want {
 			t.Errorf("ParseSelector(%q) = %v, %v; want %s", in, s, err, want)
 		}
 	}
-	if _, err := ParseSelector("=cafe"); err == nil {
-		t.Error("want an error for a missing key")
+	for _, bad := range []string{"=cafe", "~x", "name~", "name~(unclosed"} {
+		if _, err := ParseSelector(bad); err == nil {
+			t.Errorf("ParseSelector(%q) should fail", bad)
+		}
 	}
 }
 
