@@ -50,24 +50,24 @@
 }
 
 :root {
-  --background: oklch(0.985 0.004 170);
-  --foreground: oklch(0.19 0.02 175);
+  --background: oklch(0.985 0.004 265);
+  --foreground: oklch(0.19 0.02 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.02 175);
+  --card-foreground: oklch(0.19 0.02 265);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.02 175);
-  --primary: oklch(0.52 0.11 172);
-  --primary-foreground: oklch(0.99 0.01 170);
-  --secondary: oklch(0.955 0.015 170);
-  --secondary-foreground: oklch(0.3 0.05 175);
-  --muted: oklch(0.955 0.008 170);
-  --muted-foreground: oklch(0.5 0.02 175);
-  --accent: oklch(0.95 0.02 170);
-  --accent-foreground: oklch(0.25 0.04 175);
+  --popover-foreground: oklch(0.19 0.02 265);
+  --primary: oklch(0.5 0.2 268);
+  --primary-foreground: oklch(0.99 0.01 265);
+  --secondary: oklch(0.955 0.015 265);
+  --secondary-foreground: oklch(0.3 0.05 265);
+  --muted: oklch(0.955 0.008 265);
+  --muted-foreground: oklch(0.5 0.02 265);
+  --accent: oklch(0.95 0.02 265);
+  --accent-foreground: oklch(0.25 0.04 265);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.01 170);
-  --input: oklch(0.89 0.012 170);
-  --ring: oklch(0.6 0.1 172);
+  --border: oklch(0.91 0.01 265);
+  --input: oklch(0.89 0.012 265);
+  --ring: oklch(0.6 0.16 268);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -86,24 +86,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-  --background: oklch(0.16 0.012 175);
-  --foreground: oklch(0.96 0.008 170);
-  --card: oklch(0.2 0.014 175);
-  --card-foreground: oklch(0.96 0.008 170);
-  --popover: oklch(0.22 0.014 175);
-  --popover-foreground: oklch(0.96 0.008 170);
-  --primary: oklch(0.76 0.13 170);
-  --primary-foreground: oklch(0.18 0.03 175);
-  --secondary: oklch(0.27 0.02 175);
-  --secondary-foreground: oklch(0.94 0.01 170);
-  --muted: oklch(0.25 0.015 175);
-  --muted-foreground: oklch(0.7 0.02 172);
-  --accent: oklch(0.28 0.025 175);
-  --accent-foreground: oklch(0.95 0.01 170);
+  --background: oklch(0.16 0.012 265);
+  --foreground: oklch(0.96 0.008 265);
+  --card: oklch(0.2 0.014 265);
+  --card-foreground: oklch(0.96 0.008 265);
+  --popover: oklch(0.22 0.014 265);
+  --popover-foreground: oklch(0.96 0.008 265);
+  --primary: oklch(0.74 0.14 270);
+  --primary-foreground: oklch(0.17 0.04 268);
+  --secondary: oklch(0.27 0.02 265);
+  --secondary-foreground: oklch(0.94 0.01 265);
+  --muted: oklch(0.25 0.015 265);
+  --muted-foreground: oklch(0.7 0.02 265);
+  --accent: oklch(0.28 0.025 265);
+  --accent-foreground: oklch(0.95 0.01 265);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.6 0.1 172);
+  --ring: oklch(0.6 0.16 268);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -134,4 +134,29 @@
   html {
     @apply font-sans;
   }
+}
+/* MapLibre controls, matched to the theme. */
+.maplibregl-ctrl-group {
+  @apply overflow-hidden rounded-xl! border border-border bg-card! shadow-sm!;
+}
+.maplibregl-ctrl-group button + button {
+  @apply border-border!;
+}
+@media (prefers-color-scheme: dark) {
+  .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+    filter: invert(1);
+  }
+  .maplibregl-ctrl-attrib {
+    @apply bg-card/80! text-muted-foreground!;
+  }
+  .maplibregl-ctrl-attrib a {
+    @apply text-muted-foreground!;
+  }
+}
+
+.lead-tip .maplibregl-popup-content {
+  @apply rounded-lg bg-popover px-2.5 py-1.5 text-[13px] font-medium text-popover-foreground shadow-md;
+}
+.lead-tip .maplibregl-popup-tip {
+  @apply hidden;
 }

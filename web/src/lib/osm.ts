@@ -3,7 +3,7 @@
 import type { Selector } from "./presets";
 
 export type BBox = { south: number; west: number; north: number; east: number };
-export type Place = { name: string; osmType: string; osmId: number; lat: number; lon: number; bbox: BBox };
+export type Place = { name: string; osmType: string; osmId: number; kind: string; lat: number; lon: number; bbox: BBox };
 export type Scope = { areaId: number } | { bbox: BBox } | { around: { lat: number; lon: number; meters: number } };
 
 export type Element = {
@@ -34,9 +34,32 @@ export function areaId(p: Pick<Place, "osmType" | "osmId">): number {
   return 0;
 }
 
+// How far around a place mapped as a single point to search. Nominatim gives
+// such places a generous made-up box (±0.16° for a city, which turns
+// "Lalitpur" into half of Kathmandu too). Same table as internal/osm.
+const pointRadius: Record<string, number> = {
+  city: 7000, town: 3500,
+  village: 1500, suburb: 1500, quarter: 1500, borough: 1500,
+  neighbourhood: 700, hamlet: 700, locality: 700, isolated_dwelling: 700,
+};
+
+/** The admin area if there is one, else a circle around a town or suburb
+ * mapped as a point, else the bounding box. */
 export function scopeFor(p: Place): Scope {
   const id = areaId(p);
-  return id ? { areaId: id } : { bbox: p.bbox };
+  if (id) return { areaId: id };
+  const r = pointRadius[p.kind];
+  if (r) return { around: { lat: p.lat, lon: p.lon, meters: r } };
+  return { bbox: p.bbox };
+}
+
+/** The box a scope covers, for framing the map and size checks. */
+export function scopeBox(p: Place): BBox {
+  const r = pointRadius[p.kind];
+  if (areaId(p) || !r) return p.bbox;
+  const dLat = r / 111_320;
+  const dLon = r / (111_320 * Math.cos((p.lat * Math.PI) / 180));
+  return { south: p.lat - dLat, north: p.lat + dLat, west: p.lon - dLon, east: p.lon + dLon };
 }
 
 const coord = (n: number) => n.toFixed(6);
@@ -83,6 +106,7 @@ type NominatimResult = {
   display_name: string;
   osm_type: string;
   osm_id: number;
+  type?: string;
   lat: string;
   lon: string;
   boundingbox: [string, string, string, string];
@@ -94,6 +118,7 @@ export function parsePlace(r: NominatimResult): Place {
     name: r.display_name,
     osmType: r.osm_type,
     osmId: r.osm_id,
+    kind: r.type ?? "",
     lat: Number(r.lat),
     lon: Number(r.lon),
     bbox: { south: s, north: n, west: w, east: e },

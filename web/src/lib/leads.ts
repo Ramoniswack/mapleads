@@ -165,3 +165,16 @@ export function socialHref(value: string, site: "facebook" | "instagram"): strin
   if (/^https?:\/\//i.test(value)) return value;
   return `https://www.${site}.com/${value.replace(/^@/, "")}`;
 }
+
+/** How reachable a place is: phone counts most, then email, then socials. */
+export function contactScore(l: Lead): number {
+  return (l.phone ? 4 : 0) + (l.email ? 2 : 0) + (l.facebook || l.instagram ? 1 : 0);
+}
+
+export type SortKey = "contact" | "name";
+
+/** Best-reachable first (then by name), or plain A–Z. Stable. */
+export function sortLeads(leads: Lead[], by: SortKey): Lead[] {
+  if (by === "name") return leads;
+  return [...leads].sort((a, b) => contactScore(b) - contactScore(a));
+}

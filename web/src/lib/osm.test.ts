@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import cases from "../../../testdata/queries.json";
-import { areaId, bboxKm2, buildQuery, geocode, overpass, parsePlace, scopeFor, type Scope } from "./osm";
+import { areaId, bboxKm2, buildQuery, geocode, overpass, parsePlace, scopeBox, scopeFor, type Scope } from "./osm";
 
 describe("buildQuery", () => {
   // Shared with internal/osm/queries_test.go.
@@ -26,6 +26,21 @@ describe("places", () => {
       boundingbox: ["28.1", "28.3", "83.8", "84.0"],
     });
     expect(scopeFor(p)).toEqual({ bbox: { south: 28.1, north: 28.3, west: 83.8, east: 84 } });
+  });
+
+  it("searches a circle around a city mapped as a point", () => {
+    const p = parsePlace({
+      display_name: "Lalitpur",
+      osm_type: "node",
+      osm_id: 723880699,
+      type: "city",
+      lat: "27.67",
+      lon: "85.32",
+      boundingbox: ["27.5", "27.8", "85.1", "85.4"],
+    });
+    expect(scopeFor(p)).toEqual({ around: { lat: 27.67, lon: 85.32, meters: 7000 } });
+    const box = scopeBox(p);
+    expect(box.north - box.south).toBeCloseTo(0.126, 2);
   });
 
   it("measures areas roughly", () => {

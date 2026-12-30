@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fileName, toCSV, toGeoJSON, toJSON } from "./export";
-import { applyFilters, dedupe, fromElement, fromElements, stats, telHref, websiteHref, type Lead } from "./leads";
+import { applyFilters, dedupe, fromElement, fromElements, sortLeads, stats, telHref, websiteHref, type Lead } from "./leads";
 import type { Element } from "./osm";
 import { categories, lookup, parseSelector, searchCategories } from "./presets";
 
@@ -73,6 +73,11 @@ describe("filters", () => {
 
   it("search names and addresses", () => {
     expect(names(applyFilters(leads, new Set(), "thamel"))).toEqual(["c"]);
+  });
+
+  it("sort the most reachable first, keeping name order within a tier", () => {
+    expect(names(sortLeads(leads, "contact"))).toEqual(["a", "c", "d", "b", "e"]);
+    expect(names(sortLeads(leads, "name"))).toEqual(["a", "b", "c", "d", "e"]);
   });
 
   it("count contact details", () => {
