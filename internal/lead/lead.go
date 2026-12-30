@@ -65,13 +65,13 @@ func first(t map[string]string, keys ...string) string {
 	return ""
 }
 
-// joinAll collects every value of the keys, splitting OSM's ";" lists and
-// dropping repeats, so a shop tagged phone=… and mobile=… keeps both numbers.
+// joinAll collects every value of the keys, splitting OSM's ";" lists (and
+// the "," some mappers use instead) and dropping repeats, so a shop tagged phone=… and mobile=… keeps both numbers.
 func joinAll(t map[string]string, keys ...string) string {
 	var out []string
 	seen := map[string]bool{}
 	for _, k := range keys {
-		for _, v := range strings.Split(t[k], ";") {
+		for _, v := range strings.FieldsFunc(t[k], func(r rune) bool { return r == ';' || r == ',' }) {
 			v = strings.TrimSpace(v)
 			norm := strings.Map(func(r rune) rune {
 				if r == ' ' || r == '-' {

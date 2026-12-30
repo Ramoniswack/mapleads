@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"strconv"
 	"strings"
 
 	"github.com/Ramoniswack/mapleads/internal/export"
@@ -25,6 +26,8 @@ Usage:
 
 Examples:
   mapleads cafe "Pokhara, Nepal"
+  mapleads cafe "Pokhara, Nepal" -no-website -has-phone -o leads.csv
+  mapleads dentist -near 27.7149,85.3123 -radius 1500
   mapleads -tag shop=bicycle "Lalitpur, Nepal"
 
 Flags:
@@ -59,8 +62,20 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	list := fs.Bool("list", false, "list the built-in categories")
 	unnamed := fs.Bool("unnamed", false, "keep places that have no name")
 	timeout := fs.Int("timeout", 90, "Overpass query timeout in seconds")
-	if err := fs.Parse(args); err != nil {
+	near := fs.String("near", "", "search around lat,lon instead of a place name")
+	radius := fs.Int("radius", 2000, "meters around -near")
+	var f lead.Filter
+	fs.BoolVar(&f.NoWebsite, "no-website", false, "only places without a website")
+	fs.BoolVar(&f.HasWebsite, "has-website", false, "only places with a website")
+	fs.BoolVar(&f.HasPhone, "has-phone", false, "only places with a phone number")
+	fs.BoolVar(&f.HasEmail, "has-email", false, "only places with an email address")
+	fs.BoolVar(&f.HasContact, "has-contact", false, "only places with a phone, email or social page")
+	rest, err := parseInterleaved(fs, args)
+	if err != nil {
 		return err
+	}
+	if f.NoWebsite && f.HasWebsite {
+		return errors.New("-no-website and -has-website cancel each other out")
 	}
 
 	if *list {
@@ -70,7 +85,6 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		return nil
 	}
 
-	rest := fs.Args()
 	var sels []osm.Selector
 	var what string
 	if len(tags) > 0 {
@@ -97,22 +111,34 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		}
 		sels, what, rest = s, name, rest[1:]
 	}
-	if len(rest) == 0 {
-		return errors.New("which place? e.g. mapleads cafe \"Pokhara, Nepal\"")
-	}
-	placeName := strings.Join(rest, " ")
 
 	c := osm.New()
-	place, err := c.Geocode(ctx, placeName)
+	var scope osm.Scope
+	var where string
+	switch {
+	case *near != "":
+		circle, err := parseNear(*near, *radius)
+		if err != nil {
+			return err
+		}
+		scope = osm.Scope{Around: &circle}
+		where = fmt.Sprintf("%d m around %s", *radius, *near)
+	case len(rest) > 0:
+		place, err := c.Geocode(ctx, strings.Join(rest, " "))
+		if err != nil {
+			return err
+		}
+		scope, where = osm.ScopeFor(place), place.Name
+	default:
+		return errors.New("which place? e.g. mapleads cafe \"Pokhara, Nepal\", or -near lat,lon")
+	}
+	fmt.Fprintf(stderr, "searching %s in %s\n", what, where)
+	els, err := c.Query(ctx, osm.BuildQuery(sels, scope, *timeout))
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(stderr, "searching %s in %s\n", what, place.Name)
-	els, err := c.Query(ctx, osm.BuildQuery(sels, osm.ScopeFor(place), *timeout))
-	if err != nil {
-		return err
-	}
-	leads := lead.FromElements(els, sels, *unnamed)
+	all := lead.Dedupe(lead.FromElements(els, sels, *unnamed))
+	leads := f.Apply(all)
 
 	w := stdout
 	if *out != "" {
@@ -126,8 +152,58 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	if err := export.CSV(w, leads); err != nil {
 		return err
 	}
-	fmt.Fprintf(stderr, "%d places\n", len(leads))
+	fmt.Fprintln(stderr, summary(all, leads))
 	return nil
+}
+
+// parseInterleaved lets flags come after the category and place, the way
+// people type them: mapleads cafe Pokhara -no-website.
+func parseInterleaved(fs *flag.FlagSet, args []string) ([]string, error) {
+	var pos []string
+	for {
+		if err := fs.Parse(args); err != nil {
+			return nil, err
+		}
+		args = fs.Args()
+		if len(args) == 0 {
+			return pos, nil
+		}
+		pos = append(pos, args[0])
+		args = args[1:]
+	}
+}
+
+func parseNear(s string, radius int) (osm.Circle, error) {
+	la, lo, ok := strings.Cut(s, ",")
+	lat, err1 := strconv.ParseFloat(strings.TrimSpace(la), 64)
+	lon, err2 := strconv.ParseFloat(strings.TrimSpace(lo), 64)
+	if !ok || err1 != nil || err2 != nil || lat < -90 || lat > 90 || lon < -180 || lon > 180 {
+		return osm.Circle{}, fmt.Errorf("-near wants lat,lon like 27.7149,85.3123, got %q", s)
+	}
+	if radius <= 0 || radius > 50000 {
+		return osm.Circle{}, fmt.Errorf("-radius must be between 1 and 50000 meters")
+	}
+	return osm.Circle{Lat: lat, Lon: lon, Meters: radius}, nil
+}
+
+func summary(all, kept []lead.Lead) string {
+	var phone, web, email int
+	for _, l := range all {
+		if l.Phone != "" {
+			phone++
+		}
+		if l.Website != "" {
+			web++
+		}
+		if l.Email != "" {
+			email++
+		}
+	}
+	s := fmt.Sprintf("%d places: %d with phone, %d with website, %d with email", len(all), phone, web, email)
+	if len(kept) != len(all) {
+		s += fmt.Sprintf("; %d match your filters", len(kept))
+	}
+	return s
 }
 
 func describe(sels []osm.Selector) string {
