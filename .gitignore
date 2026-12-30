@@ -1,0 +1,5 @@
+/mapleads
+/mapleads.exe
+*.csv
+!testdata/*.csv
+*.geojson
