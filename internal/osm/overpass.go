@@ -53,11 +53,14 @@ type Circle struct {
 	Meters   int
 }
 
-// ScopeFor prefers the administrative area of a place and falls back to its
-// bounding box.
+// ScopeFor prefers the administrative area of a place, then a circle around
+// a town or suburb mapped as a point, then the bounding box.
 func ScopeFor(p Place) Scope {
 	if id := p.AreaID(); id != 0 {
 		return Scope{AreaID: id}
+	}
+	if r := pointRadius[p.Kind]; r > 0 {
+		return Scope{Around: &Circle{Lat: p.Lat, Lon: p.Lon, Meters: r}}
 	}
 	b := p.BBox
 	return Scope{BBox: &b}
