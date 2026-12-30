@@ -65,6 +65,8 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	timeout := fs.Int("timeout", 90, "Overpass query timeout in seconds")
 	near := fs.String("near", "", "search around lat,lon instead of a place name")
 	radius := fs.Int("radius", 2000, "meters around -near")
+	noCache := fs.Bool("no-cache", false, "ask the servers again instead of reusing answers from the last 24 hours")
+	overpass := fs.String("overpass", osm.DefaultOverpass, "Overpass endpoint, e.g. a mirror such as https://overpass.kumi.systems/api/interpreter")
 	var f lead.Filter
 	fs.BoolVar(&f.NoWebsite, "no-website", false, "only places without a website")
 	fs.BoolVar(&f.HasWebsite, "has-website", false, "only places with a website")
@@ -118,6 +120,10 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	}
 
 	c := osm.New()
+	c.OverpassURL = *overpass
+	if *noCache {
+		c.CacheDir = ""
+	}
 	var scope osm.Scope
 	var where string
 	switch {
