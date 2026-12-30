@@ -81,7 +81,8 @@ export function Finder() {
 
   const initial = useMemo(() => {
     const sp = new URLSearchParams(window.location.search);
-    return { what: whatFromParam(sp.get("q")), where: whereFromParams(sp) };
+    const f = (sp.get("f") ?? "").split(",").filter((k): k is FilterKey => k in filterLabels);
+    return { what: whatFromParam(sp.get("q")), where: whereFromParams(sp), filters: new Set(f) };
   }, []);
 
   const [what, setWhat] = useState<What | undefined>(initial.what);
@@ -92,7 +93,7 @@ export function Finder() {
   const [result, setResult] = useState<Result>(
     initial.what && initial.where ? { status: "loading", stage: "Searching…" } : { status: "idle" },
   );
-  const [filters, setFilters] = useState<Set<FilterKey>>(new Set());
+  const [filters, setFilters] = useState<Set<FilterKey>>(initial.filters);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("contact");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -141,6 +142,8 @@ export function Finder() {
       const sp = new URLSearchParams({ q: d.param });
       if (where.kind === "place") sp.set("in", where.text);
       else sp.set("bbox", [where.bbox.south, where.bbox.west, where.bbox.north, where.bbox.east].map((n) => n.toFixed(4)).join(","));
+      const f = new URLSearchParams(window.location.search).get("f");
+      if (f) sp.set("f", f);
       window.history.replaceState(null, "", `?${sp}`);
     } catch (e) {
       if (ac.signal.aborted) return;
@@ -215,6 +218,15 @@ export function Finder() {
     }
     return out;
   }, [all, filters, query]);
+
+  // Filters are part of the link, so a shared search shows the same list.
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    if (!sp.get("q")) return;
+    if (filters.size) sp.set("f", [...filters].join(","));
+    else sp.delete("f");
+    window.history.replaceState(null, "", `?${sp}`);
+  }, [filters]);
 
   const toggleFilter = (k: FilterKey) => {
     setFilters((f) => {
