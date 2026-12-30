@@ -74,7 +74,11 @@ func TestAreaID(t *testing.T) {
 		}
 	}
 	if s := ScopeFor(Place{OSMType: "node", BBox: BBox{1, 2, 3, 4}}); s.BBox == nil {
-		t.Error("a node should fall back to its bounding box")
+		t.Error("a node of unknown kind should fall back to its bounding box")
+	}
+	s := ScopeFor(Place{OSMType: "node", Kind: "city", Lat: 27.67, Lon: 85.32, BBox: BBox{27.5, 85.1, 27.8, 85.4}})
+	if s.Around == nil || s.Around.Meters != 7000 || s.Around.Lat != 27.67 {
+		t.Errorf("a city mapped as a point should be searched in a circle, got %+v", s)
 	}
 }
 

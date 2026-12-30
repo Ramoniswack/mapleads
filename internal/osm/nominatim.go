@@ -13,12 +13,23 @@ type Place struct {
 	Name    string
 	OSMType string // node, way or relation
 	OSMID   int64
+	Kind    string // city, town, suburb … for places mapped as a point
 	Lat     float64
 	Lon     float64
 	BBox    BBox
 }
 
 type BBox struct{ South, West, North, East float64 }
+
+// pointRadius is how far around a place mapped as a single point to search.
+// Nominatim gives such places a generous made-up box (±0.16° for a city,
+// which turns "Lalitpur" into half of Kathmandu too); a circle sized to the
+// kind of place is closer to what people mean. Shared with the web app.
+var pointRadius = map[string]int{
+	"city": 7000, "town": 3500,
+	"village": 1500, "suburb": 1500, "quarter": 1500, "borough": 1500,
+	"neighbourhood": 700, "hamlet": 700, "locality": 700, "isolated_dwelling": 700,
+}
 
 // AreaID is the Overpass area for the place, or 0 when the place is not an
 // area (a single node, for example). Overpass derives areas from relations
@@ -37,6 +48,7 @@ type nominatimResult struct {
 	DisplayName string   `json:"display_name"`
 	OSMType     string   `json:"osm_type"`
 	OSMID       int64    `json:"osm_id"`
+	Type        string   `json:"type"`
 	Lat         string   `json:"lat"`
 	Lon         string   `json:"lon"`
 	BoundingBox []string `json:"boundingbox"` // south, north, west, east
@@ -66,7 +78,7 @@ func (c *Client) Geocode(ctx context.Context, query string) (Place, error) {
 }
 
 func (r nominatimResult) place() (Place, error) {
-	p := Place{Name: r.DisplayName, OSMType: r.OSMType, OSMID: r.OSMID}
+	p := Place{Name: r.DisplayName, OSMType: r.OSMType, OSMID: r.OSMID, Kind: r.Type}
 	nums := append([]string{r.Lat, r.Lon}, r.BoundingBox...)
 	if len(nums) != 6 {
 		return Place{}, fmt.Errorf("unexpected bounding box for %q", r.DisplayName)
