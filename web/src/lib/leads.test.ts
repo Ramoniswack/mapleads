@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fileName, toCSV, toGeoJSON, toJSON } from "./export";
 import { applyFilters, dedupe, fromElement, fromElements, sortLeads, stats, telHref, websiteHref, type Lead } from "./leads";
 import type { Element } from "./osm";
-import { categories, lookup, parseSelector, searchCategories } from "./presets";
+import { categories, getCategory, groups, lookup, nameSelector, parseSelector, searchCategories, selectorText } from "./presets";
 
 const cafe = [{ key: "amenity", values: ["cafe"] }];
 
@@ -94,7 +94,17 @@ describe("links", () => {
 });
 
 describe("presets", () => {
-  it("are the 32 categories the CLI has", () => expect(categories).toHaveLength(32));
+  it("come from the same file as the CLI's, each in a group", () => {
+    expect(categories.length).toBeGreaterThan(70);
+    expect(groups).toContain("Rentals");
+    for (const c of categories) expect(groups).toContain(c.group);
+  });
+  it("can match names when tags are uneven", () => {
+    const p = getCategory("paragliding")!;
+    expect(p.selectors.map(selectorText)).toContain("name~paraglid");
+    const lead = fromElement({ type: "node", id: 1, lat: 0, lon: 0, tags: { name: "Sky Paragliding", shop: "travel_agency" } }, p.selectors);
+    expect(lead.category).toBe("travel_agency");
+  });
   it("resolve aliases", () => {
     expect(lookup("Coffee")?.name).toBe("cafe");
     expect(lookup("Travel Agency")?.name).toBe("travel_agency");
@@ -105,6 +115,9 @@ describe("presets", () => {
     expect(searchCategories("hot")[0].name).toBe("hotel");
     expect(searchCategories("trek")[0].name).toBe("travel_agency");
     expect(searchCategories("coffee")[0].name).toBe("cafe");
+    expect(searchCategories("ielts")[0].name).toBe("test_prep");
+    expect(searchCategories("party")[0].name).toBe("event_venue");
+    expect(searchCategories("bike ren")[0].name).toBe("bike_rental");
   });
   it("parse raw tags", () => {
     expect(parseSelector("shop=hairdresser|barber")).toEqual({ key: "shop", values: ["hairdresser", "barber"] });
@@ -134,5 +147,16 @@ describe("export", () => {
   it("names files after the search", () => {
     expect(fileName("Cafés", "Pokhara, Kaski, Nepal", "csv")).toBe("cafes-pokhara.csv");
     expect(fileName("", "", "json")).toBe("leads.json");
+  });
+});
+
+describe("selectors", () => {
+  it("read patterns", () => {
+    expect(parseSelector("name ~ momo")).toEqual({ key: "name", values: [], pattern: "momo" });
+    expect(parseSelector("name~(")).toBeUndefined();
+    expect(parseSelector("~x")).toBeUndefined();
+  });
+  it("search names literally", () => {
+    expect(nameSelector(" A+ Tuition ").pattern).toBe("A\\+ Tuition");
   });
 });

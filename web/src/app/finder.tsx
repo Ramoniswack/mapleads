@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CategoryField, type What } from "@/components/category-field";
+import { CategoryField, MIN_NAME, whatLabel, type What } from "@/components/category-field";
+import { PlaceField } from "@/components/place-field";
 import { GitHubIcon } from "@/components/icons";
 import { LeadList } from "@/components/lead-list";
 import { Logo } from "@/components/logo";
@@ -21,10 +22,11 @@ import { download, fileName, toCSV, toGeoJSON, toJSON } from "@/lib/export";
 import {
   applyFilters, dedupe, fromElements, sortLeads, stats, telHref, type FilterKey, type Lead, type SortKey,
 } from "@/lib/leads";
-import { bboxKm2, buildQuery, geocode, overpass, scopeBox, scopeFor, SearchError, type BBox, type Scope } from "@/lib/osm";
-import { getCategory, lookup, parseSelector, type Selector } from "@/lib/presets";
+import { bboxKm2, buildQuery, geocode, overpass, scopeBox, scopeFor, SearchError, type BBox, type Place, type Scope } from "@/lib/osm";
+import { getCategory, lookup, nameSelector, parseSelector, type Selector } from "@/lib/presets";
 
-type Where = { kind: "place"; text: string } | { kind: "bbox"; bbox: BBox };
+// A picked suggestion carries its place, so there's nothing to geocode.
+type Where = { kind: "place"; text: string; place?: Place } | { kind: "bbox"; bbox: BBox };
 
 type Result =
   | { status: "idle" }
@@ -54,6 +56,7 @@ function describeWhat(w: What): { label: string; selectors: Selector[]; param: s
   if (w.kind === "preset") {
     return { label: w.category.label, selectors: w.category.selectors, param: w.category.name, categoryName: w.category.name };
   }
+  if (w.kind === "name") return { label: `places named “${w.text}”`, selectors: [nameSelector(w.text)], param: `name:${w.text}` };
   const sel = parseSelector(w.text);
   return sel ? { label: w.text, selectors: [sel], param: `tag:${w.text}` } : undefined;
 }
@@ -61,6 +64,7 @@ function describeWhat(w: What): { label: string; selectors: Selector[]; param: s
 function whatFromParam(p: string | null): What | undefined {
   if (!p) return undefined;
   if (p.startsWith("tag:")) return parseSelector(p.slice(4)) ? { kind: "tag", text: p.slice(4) } : undefined;
+  if (p.startsWith("name:")) return p.length - 5 >= MIN_NAME ? { kind: "name", text: p.slice(5) } : undefined;
   const c = getCategory(p);
   return c ? { kind: "preset", category: c } : undefined;
 }
@@ -70,6 +74,14 @@ function whereFromParams(sp: URLSearchParams): Where | undefined {
   if (b?.length === 4 && b.every(Number.isFinite)) return { kind: "bbox", bbox: { south: b[0], west: b[1], north: b[2], east: b[3] } };
   const place = sp.get("in");
   return place ? { kind: "place", text: place } : undefined;
+}
+
+/** "Cafés" → "cafés", but "IELTS & test prep centres" and a name the user
+ * typed in quotes keep their capitals. */
+function lower(label: string) {
+  const [head, ...rest] = label.split("“");
+  const h = head.replace(/\b[A-Z][a-z]/g, (w) => w.toLowerCase());
+  return [h, ...rest].join("“");
 }
 
 function short(place: string) {
@@ -86,9 +98,10 @@ export function Finder() {
   }, []);
 
   const [what, setWhat] = useState<What | undefined>(initial.what);
-  const [whatText, setWhatText] = useState(
-    initial.what ? (initial.what.kind === "preset" ? initial.what.category.label : initial.what.text) : "",
-  );
+  const [whatText, setWhatText] = useState(initial.what ? whatLabel(initial.what) : "");
+  const [pickedPlace, setPickedPlace] = useState<Place | undefined>();
+  // Suggestions lean towards wherever you last searched.
+  const [mapCenter, setMapCenter] = useState<{ lat: number; lon: number }>();
   const [placeText, setPlaceText] = useState(initial.where?.kind === "place" ? initial.where.text : "");
   const [result, setResult] = useState<Result>(
     initial.what && initial.where ? { status: "loading", stage: "Searching…" } : { status: "idle" },
@@ -109,7 +122,7 @@ export function Finder() {
     abortRef.current?.abort();
     const ac = new AbortController();
     abortRef.current = ac;
-    setResult({ status: "loading", stage: where.kind === "place" ? `Finding ${short(where.text)}…` : `Searching ${d.label.toLowerCase()}…` });
+    setResult({ status: "loading", stage: where.kind === "place" ? `Finding ${short(where.text)}…` : `Searching ${lower(d.label)}…` });
     setSelectedId(null);
     setEditing(false);
     try {
@@ -117,14 +130,14 @@ export function Finder() {
       let whereName: string;
       let frame: BBox;
       if (where.kind === "place") {
-        const place = await geocode(where.text, ac.signal);
+        const place = where.place ?? (await geocode(where.text, ac.signal));
         frame = scopeBox(place);
         if (bboxKm2(frame) > MAX_KM2) {
           throw new SearchError(`${short(place.name)} is too big to search at once. Try a city or a district.`, "too-big");
         }
         scope = scopeFor(place);
         whereName = place.name;
-        setResult({ status: "loading", stage: `Searching ${d.label.toLowerCase()} in ${short(place.name)}…` });
+        setResult({ status: "loading", stage: `Searching ${lower(d.label)} in ${short(place.name)}…` });
       } else {
         if (bboxKm2(where.bbox) > MAX_KM2) {
           throw new SearchError("That area is too big to search at once. Zoom in to a city.", "too-big");
@@ -138,6 +151,7 @@ export function Finder() {
       if (ac.signal.aborted) return;
       setResult({ status: "done", leads, label: d.label, where: whereName, categoryName: d.categoryName });
       setFit((f) => ({ key: f.key + 1, bbox: frame }));
+      setMapCenter({ lat: (frame.north + frame.south) / 2, lon: (frame.east + frame.west) / 2 });
 
       const sp = new URLSearchParams({ q: d.param });
       if (where.kind === "place") sp.set("in", where.text);
@@ -165,7 +179,9 @@ export function Finder() {
     if (!t) return undefined;
     const c = lookup(t);
     if (c) return { kind: "preset", category: c };
-    if (t.includes("=") && parseSelector(t)) return { kind: "tag", text: t };
+    if (/[=~]/.test(t) && parseSelector(t)) return { kind: "tag", text: t };
+    // Not a category: look for places with that word in their name.
+    if (t.length >= MIN_NAME) return { kind: "name", text: t };
     return undefined;
   };
 
@@ -174,7 +190,7 @@ export function Finder() {
     const w = resolveWhat();
     if (!w) {
       setInvalid("what");
-      toast.error(whatText.trim() ? `No category called “${whatText.trim()}”. Pick one from the list.` : "What are you looking for?");
+      toast.error(whatText.trim() ? "Type at least 3 letters, or pick a category." : "What are you looking for?");
       return;
     }
     if (!placeText.trim()) {
@@ -184,7 +200,7 @@ export function Finder() {
     }
     setInvalid(null);
     setWhat(w);
-    search(w, { kind: "place", text: placeText.trim() });
+    search(w, { kind: "place", text: placeText.trim(), place: pickedPlace });
   };
 
   const runExample = (ex: (typeof examples)[number]) => {
@@ -193,6 +209,7 @@ export function Finder() {
     setWhat(w);
     setWhatText(c.label);
     setPlaceText(ex.where);
+    setPickedPlace(undefined);
     search(w, { kind: "place", text: ex.where });
   };
 
@@ -271,30 +288,20 @@ export function Finder() {
         invalid={invalid === "what"}
       />
       <div className="flex gap-2">
-        <div className="relative flex-1">
-          <input
-            value={placeText}
-            onChange={(e) => {
-              setPlaceText(e.target.value);
-              if (invalid === "where") setInvalid(null);
-            }}
-            aria-invalid={invalid === "where" || undefined}
-            placeholder="City or area, e.g. Pokhara"
-            aria-label="Where"
-            enterKeyHint="search"
-            className="h-11 w-full rounded-xl border border-input bg-background pr-9 pl-3.5 text-[15px] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 aria-invalid:border-destructive"
-          />
-          {placeText && (
-            <button
-              type="button"
-              aria-label="Clear place"
-              onClick={() => setPlaceText("")}
-              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted"
-            >
-              <X className="size-4" />
-            </button>
-          )}
-        </div>
+        <PlaceField
+          text={placeText}
+          onText={(t) => {
+            setPlaceText(t);
+            setPickedPlace(undefined);
+            if (invalid === "where") setInvalid(null);
+          }}
+          onPick={(p) => {
+            setPickedPlace(p);
+            setInvalid(null);
+          }}
+          near={mapCenter}
+          invalid={invalid === "where"}
+        />
         <Button type="submit" size="xl" className="h-11 px-5" disabled={busy}>
           {busy ? <LoaderCircle className="animate-spin" /> : <Search />}
           <span className="max-sm:sr-only">Search</span>
@@ -386,7 +393,7 @@ export function Finder() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <h1 className="text-lg leading-tight font-semibold tracking-tight">
-                        {counts.total.toLocaleString()} {result.label.toLowerCase()}
+                        {counts.total.toLocaleString()} {lower(result.label)}
                       </h1>
                       <p className="truncate text-[13px] text-muted-foreground">in {result.where}</p>
                     </div>

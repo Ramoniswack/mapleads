@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import cases from "../../../testdata/queries.json";
-import { areaId, bboxKm2, buildQuery, geocode, overpass, parsePlace, scopeBox, scopeFor, type Scope } from "./osm";
+import { areaId, bboxKm2, buildQuery, geocode, overpass, parsePlace, photonToSuggestion, scopeBox, scopeFor, type Scope } from "./osm";
 
 describe("buildQuery", () => {
   // Shared with internal/osm/queries_test.go.
@@ -96,5 +96,35 @@ describe("network", () => {
     await vi.runAllTimersAsync();
     await assertion;
     vi.useRealTimers();
+  });
+});
+
+describe("place suggestions", () => {
+  const feature = (osm_value: string, name: string, extra = {}) => ({
+    geometry: { coordinates: [83.99, 28.21] as [number, number] },
+    properties: { osm_type: "R" as const, osm_id: 6104486, osm_value, name, county: "Kaski", country: "Nepal", ...extra },
+  });
+
+  it("turn Photon features into places the search can use", () => {
+    const s = photonToSuggestion(feature("city", "Pokhara", { extent: [83.79, 28.34, 84.14, 28.07] }))!;
+    expect(s.title).toBe("Pokhara");
+    expect(s.detail).toBe("Kaski, Nepal");
+    expect(s.place).toMatchObject({ osmType: "relation", osmId: 6104486, kind: "city", name: "Pokhara, Kaski, Nepal" });
+    expect(s.place.bbox).toEqual({ west: 83.79, north: 28.34, east: 84.14, south: 28.07 });
+    expect(scopeFor(s.place)).toEqual({ areaId: 3606104486 });
+  });
+
+  it("search a circle around places mapped as a point", () => {
+    const s = photonToSuggestion({ ...feature("suburb", "Thamel"), properties: { ...feature("suburb", "Thamel").properties, osm_type: "N" } })!;
+    expect(scopeFor(s.place)).toEqual({ around: { lat: 28.21, lon: 83.99, meters: 1500 } });
+  });
+
+  it("leave out names in other scripts", () => {
+    const s = photonToSuggestion(feature("town", "Pokhvistnevo", { county: "городской округ Похвистнево", state: "Samara Oblast", country: "Russia" }))!;
+    expect(s.detail).toBe("Samara Oblast, Russia");
+  });
+
+  it("skip features with no name", () => {
+    expect(photonToSuggestion(feature("city", ""))).toBeUndefined();
   });
 });
