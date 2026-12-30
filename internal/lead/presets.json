@@ -1,0 +1,277 @@
+{
+  "categories": [
+    {
+      "name": "accountant",
+      "label": "Accountants",
+      "selectors": [
+        { "key": "office", "values": ["accountant", "tax_advisor"] }
+      ]
+    },
+    {
+      "name": "bakery",
+      "label": "Bakeries",
+      "selectors": [
+        { "key": "shop", "values": ["bakery", "pastry"] }
+      ]
+    },
+    {
+      "name": "bank",
+      "label": "Banks",
+      "selectors": [
+        { "key": "amenity", "values": ["bank"] }
+      ]
+    },
+    {
+      "name": "bar",
+      "label": "Bars & pubs",
+      "selectors": [
+        { "key": "amenity", "values": ["bar", "pub"] }
+      ]
+    },
+    {
+      "name": "beauty",
+      "label": "Beauty parlours",
+      "selectors": [
+        { "key": "shop", "values": ["beauty", "cosmetics"] }
+      ]
+    },
+    {
+      "name": "cafe",
+      "label": "Cafés",
+      "selectors": [
+        { "key": "amenity", "values": ["cafe"] }
+      ]
+    },
+    {
+      "name": "car_repair",
+      "label": "Car repair",
+      "selectors": [
+        { "key": "shop", "values": ["car_repair", "tyres"] },
+        { "key": "craft", "values": ["car_repair"] }
+      ]
+    },
+    {
+      "name": "clinic",
+      "label": "Clinics & doctors",
+      "selectors": [
+        { "key": "amenity", "values": ["clinic", "doctors"] },
+        { "key": "healthcare", "values": ["clinic", "doctor"] }
+      ]
+    },
+    {
+      "name": "clothes",
+      "label": "Clothes shops",
+      "selectors": [
+        { "key": "shop", "values": ["clothes", "boutique", "fashion", "tailor"] }
+      ]
+    },
+    {
+      "name": "college",
+      "label": "Colleges",
+      "selectors": [
+        { "key": "amenity", "values": ["college", "university"] }
+      ]
+    },
+    {
+      "name": "coworking",
+      "label": "Coworking spaces",
+      "selectors": [
+        { "key": "amenity", "values": ["coworking_space"] },
+        { "key": "office", "values": ["coworking"] }
+      ]
+    },
+    {
+      "name": "dentist",
+      "label": "Dentists",
+      "selectors": [
+        { "key": "amenity", "values": ["dentist"] },
+        { "key": "healthcare", "values": ["dentist"] }
+      ]
+    },
+    {
+      "name": "electronics",
+      "label": "Electronics & phones",
+      "selectors": [
+        { "key": "shop", "values": ["electronics", "computer", "mobile_phone"] }
+      ]
+    },
+    {
+      "name": "fast_food",
+      "label": "Fast food",
+      "selectors": [
+        { "key": "amenity", "values": ["fast_food"] }
+      ]
+    },
+    {
+      "name": "furniture",
+      "label": "Furniture",
+      "selectors": [
+        { "key": "shop", "values": ["furniture", "interior_decoration"] }
+      ]
+    },
+    {
+      "name": "gym",
+      "label": "Gyms",
+      "selectors": [
+        { "key": "leisure", "values": ["fitness_centre"] }
+      ]
+    },
+    {
+      "name": "hairdresser",
+      "label": "Salons & barbers",
+      "selectors": [
+        { "key": "shop", "values": ["hairdresser", "barber"] }
+      ]
+    },
+    {
+      "name": "hardware",
+      "label": "Hardware stores",
+      "selectors": [
+        { "key": "shop", "values": ["hardware", "doityourself", "trade"] }
+      ]
+    },
+    {
+      "name": "hospital",
+      "label": "Hospitals",
+      "selectors": [
+        { "key": "amenity", "values": ["hospital"] }
+      ]
+    },
+    {
+      "name": "hotel",
+      "label": "Hotels & guest houses",
+      "selectors": [
+        { "key": "tourism", "values": ["hotel", "guest_house", "hostel", "motel", "apartment"] }
+      ]
+    },
+    {
+      "name": "jewelry",
+      "label": "Jewellers",
+      "selectors": [
+        { "key": "shop", "values": ["jewelry"] }
+      ]
+    },
+    {
+      "name": "kindergarten",
+      "label": "Kindergartens",
+      "selectors": [
+        { "key": "amenity", "values": ["kindergarten", "childcare"] }
+      ]
+    },
+    {
+      "name": "lawyer",
+      "label": "Lawyers",
+      "selectors": [
+        { "key": "office", "values": ["lawyer", "notary"] }
+      ]
+    },
+    {
+      "name": "optician",
+      "label": "Opticians",
+      "selectors": [
+        { "key": "shop", "values": ["optician"] }
+      ]
+    },
+    {
+      "name": "pharmacy",
+      "label": "Pharmacies",
+      "selectors": [
+        { "key": "amenity", "values": ["pharmacy"] },
+        { "key": "shop", "values": ["chemist"] }
+      ]
+    },
+    {
+      "name": "real_estate",
+      "label": "Real estate agents",
+      "selectors": [
+        { "key": "office", "values": ["estate_agent"] }
+      ]
+    },
+    {
+      "name": "restaurant",
+      "label": "Restaurants",
+      "selectors": [
+        { "key": "amenity", "values": ["restaurant", "food_court"] }
+      ]
+    },
+    {
+      "name": "school",
+      "label": "Schools",
+      "selectors": [
+        { "key": "amenity", "values": ["school"] }
+      ]
+    },
+    {
+      "name": "spa",
+      "label": "Spas & massage",
+      "selectors": [
+        { "key": "leisure", "values": ["spa"] },
+        { "key": "shop", "values": ["massage"] }
+      ]
+    },
+    {
+      "name": "supermarket",
+      "label": "Supermarkets & marts",
+      "selectors": [
+        { "key": "shop", "values": ["supermarket", "convenience", "greengrocer"] }
+      ]
+    },
+    {
+      "name": "travel_agency",
+      "label": "Travel & trekking agencies",
+      "selectors": [
+        { "key": "shop", "values": ["travel_agency"] },
+        { "key": "office", "values": ["travel_agent", "guide"] }
+      ]
+    },
+    {
+      "name": "vet",
+      "label": "Vets",
+      "selectors": [
+        { "key": "amenity", "values": ["veterinary"] }
+      ]
+    }
+  ],
+  "aliases": {
+    "barber": "hairdresser",
+    "boutique": "clothes",
+    "ca": "accountant",
+    "cafes": "cafe",
+    "chemist": "pharmacy",
+    "coffee": "cafe",
+    "computer": "electronics",
+    "doctor": "clinic",
+    "doctors": "clinic",
+    "estate": "real_estate",
+    "fitness": "gym",
+    "food": "restaurant",
+    "garage": "car_repair",
+    "grocery": "supermarket",
+    "guesthouse": "hotel",
+    "gyms": "gym",
+    "hostel": "hotel",
+    "hotels": "hotel",
+    "lodge": "hotel",
+    "mart": "supermarket",
+    "massage": "spa",
+    "mechanic": "car_repair",
+    "medical": "pharmacy",
+    "mobile": "electronics",
+    "notary": "lawyer",
+    "parlor": "beauty",
+    "parlour": "beauty",
+    "phone": "electronics",
+    "pub": "bar",
+    "realtor": "real_estate",
+    "restaurants": "restaurant",
+    "salon": "hairdresser",
+    "shoes": "clothes",
+    "tailor": "clothes",
+    "tours": "travel_agency",
+    "travel": "travel_agency",
+    "trekking": "travel_agency",
+    "university": "college",
+    "veterinary": "vet",
+    "workshop": "car_repair"
+  }
+}
