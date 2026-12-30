@@ -4,6 +4,21 @@
 
 It's a free, legal alternative to scraping Google Maps. The data comes from [OpenStreetMap](https://www.openstreetmap.org) through its public APIs, so there's no API key, no headless browser and no ban.
 
+**Use it in your browser: [ramoniswack.github.io/mapleads](https://ramoniswack.github.io/mapleads/)**. Nothing to install, and it works on phones. There's also a command-line tool for scripts.
+
+![The mapleads web app: 240 hotels in Pokhara with a phone number but no website, on a map and in a list; on a phone, 252 trekking agencies in Thamel](docs/web-app.jpg)
+
+## Web app
+
+1. **Search** a category in a city, e.g. *Cafés* in *Pokhara*, or pan the map and tap **Search this area**.
+2. **Filter** with one tap: *No website*, *Has phone*, *Has email*, *Any contact*. Each chip shows how many places it leaves. Places with the most contact details come first.
+3. **Act on it.** Tap a place to call it, open its website or get directions. **Export** the list as CSV for Excel or Google Sheets, or as GeoJSON for Google My Maps.
+4. **Share** the link. It reruns the same search with the same filters, e.g. [hotels in Pokhara with a phone but no website](https://ramoniswack.github.io/mapleads/?q=hotel&in=Pokhara%2C+Nepal&f=noWebsite,hasPhone).
+
+Searches go straight from your browser to the public OpenStreetMap servers. There's no backend and nothing is stored.
+
+## Command line
+
 ![mapleads finding 875 hotels in Pokhara and plotting them on a map](docs/demo.jpg)
 
 ```console
@@ -80,7 +95,7 @@ Each row has: `name, category, phone, email, website, facebook, instagram, addre
 
 ## How it works
 
-1. [Nominatim](https://nominatim.org) turns the place name into an OSM area (or a bounding box).
+1. [Nominatim](https://nominatim.org) turns the place name into an OSM area. A town or suburb that is mapped only as a point gets a circle sized to the kind of place (about 7 km for a city, 1.5 km for a suburb).
 2. An [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API) query lists every node, way and relation with the category's tags inside that area, with a center point for buildings.
 3. mapleads normalises the tags, drops unnamed places, merges duplicates, applies your filters and writes the file.
 
@@ -100,6 +115,17 @@ mapleads stays inside the public servers' usage policies:
 ```sh
 go test ./...   # uses fake servers, no network needed
 go run . cafe "Pokhara, Nepal"
+
+cd web
+npm install
+npm run dev     # http://localhost:3000
+npm test
 ```
+
+The web app (`web/`) is Next.js, TypeScript and Tailwind, with MapLibre and [OpenFreeMap](https://openfreemap.org) tiles. It's exported as a static site to GitHub Pages.
+
+Two shared files keep the CLI and the app in step:
+- `internal/lead/presets.json`: the categories, read by both
+- `testdata/queries.json`: the Overpass queries both must generate, byte for byte
 
 MIT licensed.
