@@ -59,7 +59,13 @@ func TestList(t *testing.T) {
 	if err := run(context.Background(), []string{"-list"}, &out, &out); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out.String(), "travel_agency  shop=travel_agency  or  office=travel_agent|guide") {
-		t.Errorf("list output:\n%s", out.String())
+	for _, want := range []string{
+		"Stay & travel\n",
+		"  travel_agency    shop=travel_agency  or  office=travel_agent|guide\n",
+		"  paragliding      sport=free_flying|paragliding  or  shop=paragliding  or  name~paraglid\n",
+	} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("list output lacks %q", want)
+		}
 	}
 }

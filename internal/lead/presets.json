@@ -1,277 +1,812 @@
 {
   "categories": [
     {
-      "name": "accountant",
-      "label": "Accountants",
-      "selectors": [
-        { "key": "office", "values": ["accountant", "tax_advisor"] }
-      ]
-    },
-    {
-      "name": "bakery",
-      "label": "Bakeries",
-      "selectors": [
-        { "key": "shop", "values": ["bakery", "pastry"] }
-      ]
-    },
-    {
-      "name": "bank",
-      "label": "Banks",
-      "selectors": [
-        { "key": "amenity", "values": ["bank"] }
-      ]
-    },
-    {
-      "name": "bar",
-      "label": "Bars & pubs",
-      "selectors": [
-        { "key": "amenity", "values": ["bar", "pub"] }
-      ]
-    },
-    {
-      "name": "beauty",
-      "label": "Beauty parlours",
-      "selectors": [
-        { "key": "shop", "values": ["beauty", "cosmetics"] }
-      ]
-    },
-    {
       "name": "cafe",
       "label": "Cafés",
+      "group": "Food & drink",
       "selectors": [
         { "key": "amenity", "values": ["cafe"] }
       ]
     },
     {
-      "name": "car_repair",
-      "label": "Car repair",
-      "selectors": [
-        { "key": "shop", "values": ["car_repair", "tyres"] },
-        { "key": "craft", "values": ["car_repair"] }
-      ]
-    },
-    {
-      "name": "clinic",
-      "label": "Clinics & doctors",
-      "selectors": [
-        { "key": "amenity", "values": ["clinic", "doctors"] },
-        { "key": "healthcare", "values": ["clinic", "doctor"] }
-      ]
-    },
-    {
-      "name": "clothes",
-      "label": "Clothes shops",
-      "selectors": [
-        { "key": "shop", "values": ["clothes", "boutique", "fashion", "tailor"] }
-      ]
-    },
-    {
-      "name": "college",
-      "label": "Colleges",
-      "selectors": [
-        { "key": "amenity", "values": ["college", "university"] }
-      ]
-    },
-    {
-      "name": "coworking",
-      "label": "Coworking spaces",
-      "selectors": [
-        { "key": "amenity", "values": ["coworking_space"] },
-        { "key": "office", "values": ["coworking"] }
-      ]
-    },
-    {
-      "name": "dentist",
-      "label": "Dentists",
-      "selectors": [
-        { "key": "amenity", "values": ["dentist"] },
-        { "key": "healthcare", "values": ["dentist"] }
-      ]
-    },
-    {
-      "name": "electronics",
-      "label": "Electronics & phones",
-      "selectors": [
-        { "key": "shop", "values": ["electronics", "computer", "mobile_phone"] }
-      ]
-    },
-    {
-      "name": "fast_food",
-      "label": "Fast food",
-      "selectors": [
-        { "key": "amenity", "values": ["fast_food"] }
-      ]
-    },
-    {
-      "name": "furniture",
-      "label": "Furniture",
-      "selectors": [
-        { "key": "shop", "values": ["furniture", "interior_decoration"] }
-      ]
-    },
-    {
-      "name": "gym",
-      "label": "Gyms",
-      "selectors": [
-        { "key": "leisure", "values": ["fitness_centre"] }
-      ]
-    },
-    {
-      "name": "hairdresser",
-      "label": "Salons & barbers",
-      "selectors": [
-        { "key": "shop", "values": ["hairdresser", "barber"] }
-      ]
-    },
-    {
-      "name": "hardware",
-      "label": "Hardware stores",
-      "selectors": [
-        { "key": "shop", "values": ["hardware", "doityourself", "trade"] }
-      ]
-    },
-    {
-      "name": "hospital",
-      "label": "Hospitals",
-      "selectors": [
-        { "key": "amenity", "values": ["hospital"] }
-      ]
-    },
-    {
-      "name": "hotel",
-      "label": "Hotels & guest houses",
-      "selectors": [
-        { "key": "tourism", "values": ["hotel", "guest_house", "hostel", "motel", "apartment"] }
-      ]
-    },
-    {
-      "name": "jewelry",
-      "label": "Jewellers",
-      "selectors": [
-        { "key": "shop", "values": ["jewelry"] }
-      ]
-    },
-    {
-      "name": "kindergarten",
-      "label": "Kindergartens",
-      "selectors": [
-        { "key": "amenity", "values": ["kindergarten", "childcare"] }
-      ]
-    },
-    {
-      "name": "lawyer",
-      "label": "Lawyers",
-      "selectors": [
-        { "key": "office", "values": ["lawyer", "notary"] }
-      ]
-    },
-    {
-      "name": "optician",
-      "label": "Opticians",
-      "selectors": [
-        { "key": "shop", "values": ["optician"] }
-      ]
-    },
-    {
-      "name": "pharmacy",
-      "label": "Pharmacies",
-      "selectors": [
-        { "key": "amenity", "values": ["pharmacy"] },
-        { "key": "shop", "values": ["chemist"] }
-      ]
-    },
-    {
-      "name": "real_estate",
-      "label": "Real estate agents",
-      "selectors": [
-        { "key": "office", "values": ["estate_agent"] }
-      ]
-    },
-    {
       "name": "restaurant",
       "label": "Restaurants",
+      "group": "Food & drink",
       "selectors": [
         { "key": "amenity", "values": ["restaurant", "food_court"] }
       ]
     },
     {
-      "name": "school",
-      "label": "Schools",
+      "name": "fast_food",
+      "label": "Fast food & momo",
+      "group": "Food & drink",
       "selectors": [
-        { "key": "amenity", "values": ["school"] }
+        { "key": "amenity", "values": ["fast_food"] }
       ]
     },
     {
-      "name": "spa",
-      "label": "Spas & massage",
+      "name": "bakery",
+      "label": "Bakeries",
+      "group": "Food & drink",
       "selectors": [
-        { "key": "leisure", "values": ["spa"] },
-        { "key": "shop", "values": ["massage"] }
+        { "key": "shop", "values": ["bakery", "pastry"] }
       ]
     },
     {
-      "name": "supermarket",
-      "label": "Supermarkets & marts",
+      "name": "sweets",
+      "label": "Sweets & ice cream",
+      "group": "Food & drink",
       "selectors": [
-        { "key": "shop", "values": ["supermarket", "convenience", "greengrocer"] }
+        { "key": "shop", "values": ["confectionery", "chocolate"] },
+        { "key": "amenity", "values": ["ice_cream"] },
+        { "key": "name", "pattern": "mithai|sweets" }
+      ]
+    },
+    {
+      "name": "tea_shop",
+      "label": "Tea & coffee shops",
+      "group": "Food & drink",
+      "selectors": [
+        { "key": "shop", "values": ["tea", "coffee"] }
+      ]
+    },
+    {
+      "name": "bar",
+      "label": "Bars & pubs",
+      "group": "Food & drink",
+      "selectors": [
+        { "key": "amenity", "values": ["bar", "pub"] }
+      ]
+    },
+    {
+      "name": "nightclub",
+      "label": "Nightclubs",
+      "group": "Food & drink",
+      "selectors": [
+        { "key": "amenity", "values": ["nightclub"] }
+      ]
+    },
+    {
+      "name": "hotel",
+      "label": "Hotels & guest houses",
+      "group": "Stay & travel",
+      "selectors": [
+        { "key": "tourism", "values": ["hotel", "guest_house", "hostel", "motel", "apartment"] }
+      ]
+    },
+    {
+      "name": "homestay",
+      "label": "Homestays",
+      "group": "Stay & travel",
+      "selectors": [
+        { "key": "guest_house", "values": ["homestay"] },
+        { "key": "name", "pattern": "home ?stay" }
+      ]
+    },
+    {
+      "name": "resort",
+      "label": "Resorts",
+      "group": "Stay & travel",
+      "selectors": [
+        { "key": "leisure", "values": ["resort"] },
+        { "key": "name", "pattern": "resort" }
+      ]
+    },
+    {
+      "name": "camping",
+      "label": "Campsites",
+      "group": "Stay & travel",
+      "selectors": [
+        { "key": "tourism", "values": ["camp_site", "caravan_site"] }
       ]
     },
     {
       "name": "travel_agency",
       "label": "Travel & trekking agencies",
+      "group": "Stay & travel",
       "selectors": [
         { "key": "shop", "values": ["travel_agency"] },
         { "key": "office", "values": ["travel_agent", "guide"] }
       ]
     },
     {
+      "name": "paragliding",
+      "label": "Paragliding",
+      "group": "Stay & travel",
+      "selectors": [
+        { "key": "sport", "values": ["free_flying", "paragliding"] },
+        { "key": "shop", "values": ["paragliding"] },
+        { "key": "name", "pattern": "paraglid" }
+      ]
+    },
+    {
+      "name": "rafting",
+      "label": "Rafting & kayaking",
+      "group": "Stay & travel",
+      "selectors": [
+        { "key": "sport", "values": ["rafting", "canoe", "kayak"] },
+        { "key": "name", "pattern": "rafting|kayak" }
+      ]
+    },
+    {
+      "name": "rental",
+      "label": "All rentals",
+      "group": "Rentals",
+      "selectors": [
+        { "key": "shop", "values": ["rental"] },
+        { "key": "amenity", "values": ["car_rental", "motorcycle_rental", "bicycle_rental", "scooter_rental", "boat_rental"] },
+        { "key": "name", "pattern": "rental|for rent|on rent|rent a |for hire|on hire" }
+      ]
+    },
+    {
+      "name": "car_rental",
+      "label": "Car rental",
+      "group": "Rentals",
+      "selectors": [
+        { "key": "amenity", "values": ["car_rental"] },
+        { "key": "name", "pattern": "car rent|rent a car|car hire|jeep rent|van rent" }
+      ]
+    },
+    {
+      "name": "bike_rental",
+      "label": "Bike & scooter rental",
+      "group": "Rentals",
+      "selectors": [
+        { "key": "amenity", "values": ["motorcycle_rental", "bicycle_rental", "scooter_rental"] },
+        { "key": "name", "pattern": "bike rent|bike hire|scooter rent|motorbike rent|motorcycle rent|bicycle rent|cycle rent" }
+      ]
+    },
+    {
+      "name": "boat_rental",
+      "label": "Boat rental",
+      "group": "Rentals",
+      "selectors": [
+        { "key": "amenity", "values": ["boat_rental"] },
+        { "key": "name", "pattern": "boat rent|boating" }
+      ]
+    },
+    {
+      "name": "clinic",
+      "label": "Clinics & doctors",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "amenity", "values": ["clinic", "doctors"] },
+        { "key": "healthcare", "values": ["clinic", "doctor"] }
+      ]
+    },
+    {
+      "name": "dentist",
+      "label": "Dentists",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "amenity", "values": ["dentist"] },
+        { "key": "healthcare", "values": ["dentist"] }
+      ]
+    },
+    {
+      "name": "hospital",
+      "label": "Hospitals",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "amenity", "values": ["hospital"] }
+      ]
+    },
+    {
+      "name": "pharmacy",
+      "label": "Pharmacies",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "amenity", "values": ["pharmacy"] },
+        { "key": "shop", "values": ["chemist"] }
+      ]
+    },
+    {
+      "name": "lab",
+      "label": "Labs & diagnostic centres",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "healthcare", "values": ["laboratory", "sample_collection"] },
+        { "key": "name", "pattern": "diagnostic|patholog|laborator" }
+      ]
+    },
+    {
+      "name": "physiotherapy",
+      "label": "Physiotherapy",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "healthcare", "values": ["physiotherapist"] },
+        { "key": "name", "pattern": "physio" }
+      ]
+    },
+    {
+      "name": "ayurveda",
+      "label": "Ayurveda & herbal",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "healthcare", "values": ["alternative"] },
+        { "key": "shop", "values": ["herbalist"] },
+        { "key": "name", "pattern": "ayurved" }
+      ]
+    },
+    {
+      "name": "optician",
+      "label": "Opticians",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "shop", "values": ["optician"] }
+      ]
+    },
+    {
       "name": "vet",
       "label": "Vets",
+      "group": "Health & beauty",
       "selectors": [
         { "key": "amenity", "values": ["veterinary"] }
+      ]
+    },
+    {
+      "name": "gym",
+      "label": "Gyms",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "leisure", "values": ["fitness_centre"] }
+      ]
+    },
+    {
+      "name": "yoga",
+      "label": "Yoga & meditation",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "sport", "values": ["yoga"] },
+        { "key": "name", "pattern": "yoga|meditation" }
+      ]
+    },
+    {
+      "name": "spa",
+      "label": "Spas & massage",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "leisure", "values": ["spa"] },
+        { "key": "shop", "values": ["massage"] }
+      ]
+    },
+    {
+      "name": "hairdresser",
+      "label": "Salons & barbers",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "shop", "values": ["hairdresser", "barber"] }
+      ]
+    },
+    {
+      "name": "beauty",
+      "label": "Beauty parlours",
+      "group": "Health & beauty",
+      "selectors": [
+        { "key": "shop", "values": ["beauty", "cosmetics"] }
+      ]
+    },
+    {
+      "name": "school",
+      "label": "Schools",
+      "group": "Education",
+      "selectors": [
+        { "key": "amenity", "values": ["school"] }
+      ]
+    },
+    {
+      "name": "college",
+      "label": "Colleges",
+      "group": "Education",
+      "selectors": [
+        { "key": "amenity", "values": ["college", "university"] }
+      ]
+    },
+    {
+      "name": "kindergarten",
+      "label": "Kindergartens",
+      "group": "Education",
+      "selectors": [
+        { "key": "amenity", "values": ["kindergarten", "childcare"] }
+      ]
+    },
+    {
+      "name": "consultancy",
+      "label": "Consultancies",
+      "group": "Education",
+      "selectors": [
+        { "key": "office", "values": ["educational_institution", "consulting"] },
+        { "key": "name", "pattern": "consultan" }
+      ]
+    },
+    {
+      "name": "test_prep",
+      "label": "IELTS & test prep",
+      "group": "Education",
+      "selectors": [
+        { "key": "amenity", "values": ["prep_school"] },
+        { "key": "name", "pattern": "ielts|pte (test|class|prep|academy|centre|center)|toefl|duolingo" }
+      ]
+    },
+    {
+      "name": "language_school",
+      "label": "Language schools",
+      "group": "Education",
+      "selectors": [
+        { "key": "amenity", "values": ["language_school"] },
+        { "key": "name", "pattern": "language (school|institute|centre|center|academy)|korean language|japanese language|german language" }
+      ]
+    },
+    {
+      "name": "tuition",
+      "label": "Tuition & coaching",
+      "group": "Education",
+      "selectors": [
+        { "key": "name", "pattern": "tuition|coaching|tutor" }
+      ]
+    },
+    {
+      "name": "driving_school",
+      "label": "Driving schools",
+      "group": "Education",
+      "selectors": [
+        { "key": "amenity", "values": ["driving_school"] },
+        { "key": "name", "pattern": "driving (school|training|centre|center|institute)" }
+      ]
+    },
+    {
+      "name": "music_school",
+      "label": "Music & dance schools",
+      "group": "Education",
+      "selectors": [
+        { "key": "amenity", "values": ["music_school", "dancing_school"] },
+        { "key": "leisure", "values": ["dance"] },
+        { "key": "name", "pattern": "music (school|academy|institute|class)|dance (school|academy|studio|class)" }
+      ]
+    },
+    {
+      "name": "supermarket",
+      "label": "Supermarkets & marts",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["supermarket", "convenience", "greengrocer"] }
+      ]
+    },
+    {
+      "name": "clothes",
+      "label": "Clothes shops",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["clothes", "boutique", "fashion", "shoes"] }
+      ]
+    },
+    {
+      "name": "tailor",
+      "label": "Tailors",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["tailor"] },
+        { "key": "craft", "values": ["tailor", "dressmaker"] }
+      ]
+    },
+    {
+      "name": "jewelry",
+      "label": "Jewellers",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["jewelry"] }
+      ]
+    },
+    {
+      "name": "electronics",
+      "label": "Electronics & phones",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["electronics", "computer", "mobile_phone"] }
+      ]
+    },
+    {
+      "name": "phone_repair",
+      "label": "Phone & computer repair",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["mobile_phone_repair", "computer_repair", "electronics_repair"] },
+        { "key": "craft", "values": ["electronics_repair"] },
+        { "key": "name", "pattern": "(mobile|phone|computer|laptop|electronics?) repair" }
+      ]
+    },
+    {
+      "name": "furniture",
+      "label": "Furniture",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["furniture", "interior_decoration"] }
+      ]
+    },
+    {
+      "name": "hardware",
+      "label": "Hardware stores",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["hardware", "doityourself", "trade"] }
+      ]
+    },
+    {
+      "name": "bookshop",
+      "label": "Books & stationery",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["books", "stationery"] }
+      ]
+    },
+    {
+      "name": "handicraft",
+      "label": "Handicrafts & souvenirs",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["craft", "art", "gift", "souvenir"] },
+        { "key": "name", "pattern": "handicraft|thangka|singing bowl" }
+      ]
+    },
+    {
+      "name": "outdoor_gear",
+      "label": "Trekking & sports gear",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["outdoor", "sports"] }
+      ]
+    },
+    {
+      "name": "florist",
+      "label": "Florists",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["florist"] }
+      ]
+    },
+    {
+      "name": "pet_shop",
+      "label": "Pet shops",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["pet"] }
+      ]
+    },
+    {
+      "name": "liquor",
+      "label": "Liquor stores",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["alcohol", "wine", "beverages"] }
+      ]
+    },
+    {
+      "name": "butcher",
+      "label": "Butchers & meat shops",
+      "group": "Shops",
+      "selectors": [
+        { "key": "shop", "values": ["butcher"] },
+        { "key": "name", "pattern": "meat shop|fresh house" }
+      ]
+    },
+    {
+      "name": "it_company",
+      "label": "IT & software companies",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["it", "software", "telecommunication"] },
+        { "key": "name", "pattern": "software|infotech|it solution|web solution|digital solution" }
+      ]
+    },
+    {
+      "name": "marketing",
+      "label": "Marketing & ad agencies",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["advertising_agency", "marketing"] },
+        { "key": "name", "pattern": "marketing|advertis|digital agency" }
+      ]
+    },
+    {
+      "name": "coworking",
+      "label": "Coworking spaces",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "amenity", "values": ["coworking_space"] },
+        { "key": "office", "values": ["coworking"] }
+      ]
+    },
+    {
+      "name": "accountant",
+      "label": "Accountants",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["accountant", "tax_advisor"] }
+      ]
+    },
+    {
+      "name": "lawyer",
+      "label": "Lawyers",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["lawyer", "notary"] }
+      ]
+    },
+    {
+      "name": "real_estate",
+      "label": "Real estate agents",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["estate_agent"] }
+      ]
+    },
+    {
+      "name": "insurance",
+      "label": "Insurance",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["insurance"] }
+      ]
+    },
+    {
+      "name": "architect",
+      "label": "Architects & engineers",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["architect", "engineer"] },
+        { "key": "name", "pattern": "architect" }
+      ]
+    },
+    {
+      "name": "construction",
+      "label": "Builders & construction",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["construction_company"] },
+        { "key": "craft", "values": ["builder"] },
+        { "key": "name", "pattern": "construction|builders" }
+      ]
+    },
+    {
+      "name": "printing",
+      "label": "Printing & photocopy",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "shop", "values": ["copyshop"] },
+        { "key": "craft", "values": ["printer"] },
+        { "key": "name", "pattern": "printing|print house|photocopy|xerox" }
+      ]
+    },
+    {
+      "name": "photo_studio",
+      "label": "Photo studios",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "shop", "values": ["photo", "photo_studio"] },
+        { "key": "craft", "values": ["photographer"] }
+      ]
+    },
+    {
+      "name": "event_venue",
+      "label": "Party palaces & event venues",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "amenity", "values": ["events_venue", "conference_centre"] },
+        { "key": "name", "pattern": "banquet|party palace|party venue|wedding hall|event hall|event venue|convention" }
+      ]
+    },
+    {
+      "name": "laundry",
+      "label": "Laundry & dry cleaning",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "shop", "values": ["laundry", "dry_cleaning"] },
+        { "key": "name", "pattern": "laundry" }
+      ]
+    },
+    {
+      "name": "courier",
+      "label": "Courier & cargo",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["courier", "logistics", "moving_company"] },
+        { "key": "name", "pattern": "courier|cargo|logistic" }
+      ]
+    },
+    {
+      "name": "remittance",
+      "label": "Remittance & money exchange",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "amenity", "values": ["money_transfer", "bureau_de_change", "remittance"] },
+        { "key": "name", "pattern": "remit|money transfer|money exchange" }
+      ]
+    },
+    {
+      "name": "bank",
+      "label": "Banks",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "amenity", "values": ["bank"] }
+      ]
+    },
+    {
+      "name": "ngo",
+      "label": "NGOs",
+      "group": "Services & offices",
+      "selectors": [
+        { "key": "office", "values": ["ngo", "association", "foundation", "charity"] }
+      ]
+    },
+    {
+      "name": "car_repair",
+      "label": "Car & bike repair",
+      "group": "Vehicles",
+      "selectors": [
+        { "key": "shop", "values": ["car_repair", "motorcycle_repair", "tyres"] },
+        { "key": "craft", "values": ["car_repair"] }
+      ]
+    },
+    {
+      "name": "motorcycle_shop",
+      "label": "Motorbike & bicycle shops",
+      "group": "Vehicles",
+      "selectors": [
+        { "key": "shop", "values": ["motorcycle", "bicycle", "scooter"] }
+      ]
+    },
+    {
+      "name": "car_dealer",
+      "label": "Car dealers",
+      "group": "Vehicles",
+      "selectors": [
+        { "key": "shop", "values": ["car"] }
+      ]
+    },
+    {
+      "name": "fuel",
+      "label": "Petrol pumps",
+      "group": "Vehicles",
+      "selectors": [
+        { "key": "amenity", "values": ["fuel"] }
+      ]
+    },
+    {
+      "name": "car_wash",
+      "label": "Car washes",
+      "group": "Vehicles",
+      "selectors": [
+        { "key": "amenity", "values": ["car_wash"] }
       ]
     }
   ],
   "aliases": {
+    "abroad": "consultancy",
+    "advertising": "marketing",
+    "architect": "architect",
+    "banquet": "event_venue",
     "barber": "hairdresser",
+    "bicycle": "motorcycle_shop",
+    "bicycle_rental": "bike_rental",
+    "bike_rental": "bike_rental",
+    "bike_shop": "motorcycle_shop",
+    "boating": "boat_rental",
+    "books": "bookshop",
     "boutique": "clothes",
+    "builder": "construction",
     "ca": "accountant",
     "cafes": "cafe",
+    "camp": "camping",
+    "car_dealer": "car_dealer",
+    "car_hire": "car_rental",
+    "cargo": "courier",
+    "cars": "car_dealer",
     "chemist": "pharmacy",
+    "club": "nightclub",
+    "coaching": "tuition",
     "coffee": "cafe",
     "computer": "electronics",
+    "computer_repair": "phone_repair",
+    "consultancies": "consultancy",
+    "consultancy": "consultancy",
+    "contractor": "construction",
+    "dance": "music_school",
+    "diagnostic": "lab",
+    "digital_marketing": "marketing",
     "doctor": "clinic",
     "doctors": "clinic",
+    "driving": "driving_school",
+    "dry_cleaning": "laundry",
+    "education_consultancy": "consultancy",
+    "educational_consultancy": "consultancy",
+    "engineer": "architect",
     "estate": "real_estate",
+    "events": "event_venue",
+    "exchange": "remittance",
     "fitness": "gym",
+    "flowers": "florist",
     "food": "restaurant",
     "garage": "car_repair",
+    "gas_station": "fuel",
     "grocery": "supermarket",
     "guesthouse": "hotel",
     "gyms": "gym",
+    "herbal": "ayurveda",
+    "home_stay": "homestay",
+    "homestays": "homestay",
     "hostel": "hotel",
     "hotels": "hotel",
+    "ice_cream": "sweets",
+    "ielts": "test_prep",
+    "insurance_company": "insurance",
+    "it": "it_company",
+    "jeep": "car_rental",
+    "kayaking": "rafting",
+    "lab": "lab",
+    "laboratory": "lab",
     "lodge": "hotel",
     "mart": "supermarket",
     "massage": "spa",
+    "meat": "butcher",
     "mechanic": "car_repair",
     "medical": "pharmacy",
+    "meditation": "yoga",
+    "mithai": "sweets",
     "mobile": "electronics",
+    "mobile_repair": "phone_repair",
+    "momo": "fast_food",
+    "money_exchange": "remittance",
+    "money_transfer": "remittance",
+    "motorbike": "motorcycle_shop",
+    "motorbike_rental": "bike_rental",
+    "music": "music_school",
+    "ngos": "ngo",
     "notary": "lawyer",
+    "paraglide": "paragliding",
+    "paragliding_agency": "paragliding",
     "parlor": "beauty",
     "parlour": "beauty",
+    "party_palace": "event_venue",
+    "petrol": "fuel",
+    "petrol_pump": "fuel",
+    "pets": "pet_shop",
     "phone": "electronics",
+    "photocopy": "printing",
+    "photographer": "photo_studio",
+    "physio": "physiotherapy",
+    "printing_press": "printing",
+    "pte": "test_prep",
     "pub": "bar",
+    "rafting_agency": "rafting",
     "realtor": "real_estate",
+    "remit": "remittance",
+    "rent": "rental",
+    "rentals": "rental",
+    "repair": "phone_repair",
+    "resorts": "resort",
     "restaurants": "restaurant",
     "salon": "hairdresser",
+    "scooter": "bike_rental",
+    "scooter_rental": "bike_rental",
     "shoes": "clothes",
-    "tailor": "clothes",
+    "software": "it_company",
+    "souvenir": "handicraft",
+    "sports": "outdoor_gear",
+    "stationery": "bookshop",
+    "study_abroad": "consultancy",
+    "tea": "tea_shop",
+    "tech": "it_company",
+    "thangka": "handicraft",
+    "toefl": "test_prep",
     "tours": "travel_agency",
     "travel": "travel_agency",
     "trekking": "travel_agency",
+    "trekking_gear": "outdoor_gear",
+    "tutor": "tuition",
     "university": "college",
     "veterinary": "vet",
+    "wedding": "event_venue",
+    "wine": "liquor",
     "workshop": "car_repair"
   }
 }

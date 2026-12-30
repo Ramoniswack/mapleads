@@ -9,23 +9,44 @@ import (
 	"strings"
 )
 
-// Selector matches elements whose tag Key has one of Values. No values means
-// any value.
+// Selector matches elements whose tag Key has one of Values, or, when
+// Pattern is set, whose Key contains Pattern (a case-insensitive regular
+// expression). No values and no pattern means any value.
+//
+// Patterns exist because tagging is uneven: in Pokhara most paragliding
+// companies are tagged shop=travel_agency and only say "Paragliding" in their
+// name, so name~paraglid finds three times as many as sport=free_flying.
 type Selector struct {
-	Key    string
-	Values []string
+	Key     string
+	Values  []string
+	Pattern string
 }
 
 func (s Selector) String() string {
-	if len(s.Values) == 0 {
+	switch {
+	case s.Pattern != "":
+		return s.Key + "~" + s.Pattern
+	case len(s.Values) == 0:
 		return s.Key
 	}
 	return s.Key + "=" + strings.Join(s.Values, "|")
 }
 
-// ParseSelector reads "amenity=cafe", "shop=hairdresser|beauty" or "craft".
+// ParseSelector reads "amenity=cafe", "shop=hairdresser|beauty", "craft" or
+// "name~paraglid".
 func ParseSelector(s string) (Selector, error) {
-	key, vals, _ := strings.Cut(strings.TrimSpace(s), "=")
+	s = strings.TrimSpace(s)
+	if i := strings.IndexAny(s, "=~"); i >= 0 && s[i] == '~' {
+		key, pat := strings.TrimSpace(s[:i]), strings.TrimSpace(s[i+1:])
+		if key == "" || pat == "" {
+			return Selector{}, fmt.Errorf("want key~pattern, got %q", s)
+		}
+		if _, err := regexp.Compile("(?i)" + pat); err != nil {
+			return Selector{}, fmt.Errorf("bad pattern in %q: %v", s, err)
+		}
+		return Selector{Key: key, Pattern: pat}, nil
+	}
+	key, vals, _ := strings.Cut(s, "=")
 	key = strings.TrimSpace(key)
 	if key == "" {
 		return Selector{}, fmt.Errorf("empty tag in %q", s)
@@ -99,6 +120,9 @@ func BuildQuery(sels []Selector, scope Scope, timeout int) string {
 }
 
 func tagFilter(s Selector) string {
+	if s.Pattern != "" {
+		return fmt.Sprintf("[%s~%s,i]", quote(s.Key), quote(s.Pattern))
+	}
 	switch len(s.Values) {
 	case 0:
 		return fmt.Sprintf("[%s]", quote(s.Key))

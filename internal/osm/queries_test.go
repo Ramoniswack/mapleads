@@ -16,8 +16,9 @@ func TestSharedQueries(t *testing.T) {
 	var cases []struct {
 		Name      string
 		Selectors []struct {
-			Key    string
-			Values []string
+			Key     string
+			Values  []string
+			Pattern string
 		}
 		Scope struct {
 			AreaID int64 `json:"areaId"`
@@ -36,7 +37,7 @@ func TestSharedQueries(t *testing.T) {
 	for _, c := range cases {
 		var sels []Selector
 		for _, s := range c.Selectors {
-			sels = append(sels, Selector{Key: s.Key, Values: s.Values})
+			sels = append(sels, Selector{Key: s.Key, Values: s.Values, Pattern: s.Pattern})
 		}
 		scope := Scope{AreaID: c.Scope.AreaID}
 		if b := c.Scope.BBox; b != nil {

@@ -1,7 +1,9 @@
 package lead
 
 import (
+	"regexp"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/Ramoniswack/mapleads/internal/osm"
@@ -122,14 +124,48 @@ func TestLookup(t *testing.T) {
 func TestPresetsAreWellFormed(t *testing.T) {
 	for name, sels := range Presets {
 		for _, s := range sels {
-			if s.Key == "" || len(s.Values) == 0 {
+			if s.Key == "" || (len(s.Values) == 0 && s.Pattern == "") {
 				t.Errorf("%s has an empty selector", name)
 			}
+			if s.Pattern != "" {
+				if _, err := regexp.Compile("(?i)" + s.Pattern); err != nil {
+					t.Errorf("%s: bad pattern %q: %v", name, s.Pattern, err)
+				}
+				if strings.Contains(s.Pattern, `\b`) {
+					t.Errorf("%s: Overpass regexes have no \\b, in %q", name, s.Pattern)
+				}
+			}
+		}
+		if Labels[name] == "" || Groups[name] == "" {
+			t.Errorf("%s needs a label and a group", name)
 		}
 	}
 	for alias, target := range aliases {
 		if _, ok := Presets[target]; !ok {
 			t.Errorf("alias %s points at missing preset %s", alias, target)
+		}
+	}
+}
+
+func TestNameMatchedLeadKeepsItsKind(t *testing.T) {
+	sels := Presets["paragliding"]
+	e := osm.Element{Type: "node", ID: 9, Tags: map[string]string{"name": "Blue Sky Paragliding", "shop": "travel_agency"}}
+	if got := FromElement(e, sels).Category; got != "travel_agency" {
+		t.Errorf("category = %q, want travel_agency (from the shop tag, not the name)", got)
+	}
+	e.Tags["sport"] = "free_flying"
+	if got := FromElement(e, sels).Category; got != "free_flying" {
+		t.Errorf("category = %q, want free_flying", got)
+	}
+}
+
+func TestNicheLookups(t *testing.T) {
+	for in, want := range map[string]string{
+		"IELTS": "test_prep", "party palace": "event_venue", "Bike rental": "bike_rental",
+		"study abroad": "consultancy", "paragliding": "paragliding", "momo": "fast_food",
+	} {
+		if name, _, ok := Lookup(in); !ok || name != want {
+			t.Errorf("Lookup(%q) = %q %v, want %s", in, name, ok, want)
 		}
 	}
 }

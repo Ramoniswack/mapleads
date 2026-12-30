@@ -47,13 +47,17 @@ func FromElement(e osm.Element, sels []osm.Selector) Lead {
 	}
 }
 
+// mainKeys say what kind of place something is, most specific first.
+var mainKeys = []string{"shop", "office", "amenity", "tourism", "craft", "healthcare", "leisure", "sport"}
+
 func category(t map[string]string, sels []osm.Selector) string {
 	for _, s := range sels {
-		if v, ok := t[s.Key]; ok {
+		// A pattern selector (name~paraglid) says nothing about the kind.
+		if v, ok := t[s.Key]; ok && s.Pattern == "" {
 			return v
 		}
 	}
-	return ""
+	return first(t, mainKeys...)
 }
 
 func first(t map[string]string, keys ...string) string {

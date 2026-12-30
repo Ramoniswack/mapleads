@@ -29,6 +29,7 @@ Examples:
   mapleads cafe "Pokhara, Nepal" -no-website -has-phone -o leads.csv
   mapleads dentist -near 27.7149,85.3123 -radius 1500
   mapleads -tag shop=bicycle "Lalitpur, Nepal" -o bikes.geojson
+  mapleads -tag "name~momo" "Kathmandu, Nepal"
 
 Flags:
 `
@@ -57,7 +58,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		fs.PrintDefaults()
 	}
 	var tags tagList
-	fs.Var(&tags, "tag", "OSM tag to search instead of a category, e.g. shop=bicycle or craft (repeatable)")
+	fs.Var(&tags, "tag", "OSM tag to search instead of a category: shop=bicycle, craft, or name~momo for a case-insensitive pattern (repeatable)")
 	out := fs.String("o", "", "write to this file instead of stdout (format follows the extension)")
 	format := fs.String("format", "", "csv, json or geojson (default csv)")
 	list := fs.Bool("list", false, "list the built-in categories")
@@ -86,8 +87,16 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	}
 
 	if *list {
-		for _, n := range lead.Names() {
-			fmt.Fprintf(stdout, "%-14s %s\n", n, describe(lead.Presets[n]))
+		for i, g := range lead.GroupOrder {
+			if i > 0 {
+				fmt.Fprintln(stdout)
+			}
+			fmt.Fprintln(stdout, g)
+			for _, n := range lead.Names() {
+				if lead.Groups[n] == g {
+					fmt.Fprintf(stdout, "  %-16s %s\n", n, describe(lead.Presets[n]))
+				}
+			}
 		}
 		return nil
 	}
