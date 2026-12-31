@@ -477,7 +477,13 @@ export function Finder() {
                 </div>
 
                 {shown.length ? (
-                  <LeadList leads={shown} selectedId={selectedId} onSelect={setSelectedId} categoryName={result.categoryName} />
+                  <LeadList
+                    leads={shown}
+                    selectedId={selectedId}
+                    onSelect={setSelectedId}
+                    categoryName={result.categoryName}
+                    area={result.where === "this area" ? "" : short(result.where)}
+                  />
                 ) : (
                   <Empty
                     hasAny={all.length > 0}
