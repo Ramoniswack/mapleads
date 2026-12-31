@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "cn";
-import { Clock, Copy, ExternalLink, Globe, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, Copy, ExternalLink, Globe, Mail, Map, MapPin, Navigation, Phone, Search } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CategoryIcon, FacebookIcon, InstagramIcon } from "@/components/icons";
@@ -16,11 +16,14 @@ export function LeadList({
   selectedId,
   onSelect,
   categoryName,
+  area = "",
 }: {
   leads: Lead[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
   categoryName?: string;
+  /** The searched place, to narrow web lookups for places with no details. */
+  area?: string;
 }) {
   const [limit, setLimit] = useState(PAGE);
   const [prevLeads, setPrevLeads] = useState(leads);
@@ -42,6 +45,7 @@ export function LeadList({
             selected={l.id === selectedId}
             onToggle={() => onSelect(l.id === selectedId ? null : l.id)}
             categoryName={categoryName}
+            area={area}
           />
         ))}
       </ul>
@@ -65,11 +69,13 @@ function LeadRow({
   selected,
   onToggle,
   categoryName,
+  area,
 }: {
   lead: Lead;
   selected: boolean;
   onToggle: () => void;
   categoryName?: string;
+  area: string;
 }) {
   const ref = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -78,44 +84,49 @@ function LeadRow({
 
   const where = [l.address, l.city].filter(Boolean).join(", ");
   const phones = l.phone ? l.phone.split("; ") : [];
+  const emails = l.email ? l.email.split("; ") : [];
+  const contactable = !!(l.phone || l.email || l.website || l.facebook || l.instagram);
+  // Most places mapped without details still have a phone number online.
+  const lookup = [l.name, l.city || area].filter(Boolean).join(" ");
 
   return (
     <li ref={ref} className={cn("transition-colors", selected ? "bg-accent/60" : "hover:bg-muted/50")}>
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={selected}
-        className="flex w-full items-start gap-3 px-4 py-3 text-left outline-none focus-visible:bg-muted"
-      >
-        <span
-          className={cn(
-            "mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl",
-            l.phone ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
-          )}
+      <div className="flex items-start">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={selected}
+          className="flex min-w-0 flex-1 items-start gap-3 py-3 pr-2 pl-4 text-left outline-none focus-visible:bg-muted"
         >
-          <CategoryIcon name={categoryName} kind={l.category} className="size-4.5" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline gap-2">
-            <span className="truncate font-medium">{l.name}</span>
-            {!l.website && (l.phone || l.email || l.facebook || l.instagram) && (
-              <span className="shrink-0 rounded-md bg-amber-500/12 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400">
-                No website
-              </span>
+          <span
+            className={cn(
+              "mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl",
+              l.phone ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
             )}
+          >
+            <CategoryIcon name={categoryName} kind={l.category} className="size-4.5" />
           </span>
-          <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
-            {where || pretty(l.category)}
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline gap-2">
+              <span className="truncate font-medium">{l.name}</span>
+              {!l.website && contactable && (
+                <span className="shrink-0 rounded-md bg-amber-500/12 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400">
+                  No website
+                </span>
+              )}
+            </span>
+            <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{where || pretty(l.category)}</span>
           </span>
+        </button>
+        {/* One tap to act, without opening the row. */}
+        <span className="flex shrink-0 items-center pt-2.5 pr-2">
+          {phones[0] && <QuickLink href={telHref(phones[0])} label={`Call ${l.name}`} icon={<Phone />} />}
+          {emails[0] && <QuickLink href={`mailto:${emails[0]}`} label={`Email ${l.name}`} icon={<Mail />} />}
+          {l.website && <QuickLink href={websiteHref(l.website)} label={`${l.name} website`} icon={<Globe />} external />}
+          {l.facebook && <QuickLink href={socialHref(l.facebook, "facebook")} label={`${l.name} on Facebook`} icon={<FacebookIcon />} external />}
+          {l.instagram && <QuickLink href={socialHref(l.instagram, "instagram")} label={`${l.name} on Instagram`} icon={<InstagramIcon />} external />}
         </span>
-        <span className="mt-1 flex shrink-0 gap-1.5 text-muted-foreground" aria-label="Contact details">
-          {l.phone && <Phone className="size-3.5" aria-label="phone" />}
-          {l.email && <Mail className="size-3.5" aria-label="email" />}
-          {l.website && <Globe className="size-3.5" aria-label="website" />}
-          {l.facebook && <FacebookIcon className="size-3.5" />}
-          {l.instagram && <InstagramIcon className="size-3.5" />}
-        </span>
-      </button>
+      </div>
 
       {selected && (
         <div className="space-y-3 px-4 pb-4 pl-16">
@@ -153,6 +164,47 @@ function LeadRow({
             </Button>
           </div>
 
+          {!contactable && (
+            <div className="rounded-xl border border-dashed p-3">
+              <p className="text-sm text-muted-foreground">No phone, email or website on OpenStreetMap yet. Look it up:</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="rounded-lg"
+                  render={<a href={`https://www.google.com/search?q=${encodeURIComponent(lookup)}`} target="_blank" rel="noopener noreferrer" />}
+                  nativeButton={false}
+                >
+                  <Search /> Google
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="rounded-lg"
+                  render={
+                    <a
+                      href={`https://www.google.com/maps/search/${encodeURIComponent(l.name)}/@${l.lat},${l.lon},17z`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                  nativeButton={false}
+                >
+                  <Map /> Google Maps
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="rounded-lg"
+                  render={<a href={`https://www.facebook.com/search/pages?q=${encodeURIComponent(lookup)}`} target="_blank" rel="noopener noreferrer" />}
+                  nativeButton={false}
+                >
+                  <FacebookIcon /> Facebook
+                </Button>
+              </div>
+            </div>
+          )}
+
           <dl className="space-y-1.5 text-sm">
             {phones.map((p) => (
               <Detail key={p} icon={<Phone />} copy={p}>
@@ -161,8 +213,7 @@ function LeadRow({
                 </a>
               </Detail>
             ))}
-            {l.email &&
-              l.email.split("; ").map((e) => (
+            {emails.map((e) => (
                 <Detail key={e} icon={<Mail />} copy={e}>
                   <a href={`mailto:${e}`} className="break-all hover:underline">
                     {e}
@@ -231,5 +282,19 @@ function Detail({ icon, children, copy }: { icon: React.ReactNode; children: Rea
         </button>
       )}
     </div>
+  );
+}
+
+function QuickLink({ href, label, icon, external }: { href: string; label: string; icon: React.ReactNode; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      title={label}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&_svg]:size-4"
+    >
+      {icon}
+    </a>
   );
 }
